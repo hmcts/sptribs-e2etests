@@ -2110,9 +2110,9 @@ __metadata:
   linkType: hard
 
 "flatted@npm:^3.4.2":
-  version: 3.4.4
-  resolution: "flatted@npm:3.4.4"
-  checksum: 10/5a6682ab87ed15e125419c61352c4bef26f310adceece03eae5f22c119d64ed47bfc0ee1948a77d0122559eaa86395ea06ef45b59bfe3db4fb13fb4cdff876de
+  version: 3.5.0
+  resolution: "flatted@npm:3.5.0"
+  checksum: 10/b0cb9a52f43e5e5d6251645c544b755610ce659a3d99876b61809b15160ab863fa3a86203a4f0ecc74718d7f128026152a5a701711c5b018a1159da3134610c3
   languageName: node
   linkType: hard
 
@@ -2811,12 +2811,12 @@ __metadata:
   linkType: hard
 
 "minimatch@npm:^11.0.0":
-  version: 11.0.9
-  resolution: "minimatch@npm:11.0.9"
+  version: 11.0.10
+  resolution: "minimatch@npm:11.0.10"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10/5a17bd87033371c50dbabead4b461d3a40ffedb496939a2da14f67f1381813db959ec0d32716cfe4eaa83f3ae945cdee2343398be20f7d195799d8b12981565d
+  checksum: 10/1729832b0d6d1b0b66949f994d69d129d12c90f695bab5470a6cd9127f9ee5bd88ed85b7dc00774c66c5926491eeaa4000f11b28ecf754ecffbb24cab0c0c81b
   languageName: node
   linkType: hard
 
@@ -3565,7 +3565,6 @@ __metadata:
     "@playwright/test": "npm:^1.46.1"
     "@types/node": "npm:^22.0.0"
     axios: "npm:1.21.1"
-    brace-expansion: "npm:^5.1.2"
     dependency-check: "npm:^4.1.0"
     dotenv: "npm:^16.4.7"
     playwright-core: "npm:^1.46.1"
@@ -3723,19 +3722,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tldts-core@npm:^7.6.3":
-  version: 7.6.3
-  resolution: "tldts-core@npm:7.6.3"
-  checksum: 10/999ee36e57bc916f5ad4dde1c9bc8f6c887ebba1319009ff8e747929e2cc0e1300cc86da8ad24eae5b6feb9a5ee5a2880083d19a73a3778a6d3cc67cbe1f919e
+"tldts-core@npm:^7.6.4":
+  version: 7.6.4
+  resolution: "tldts-core@npm:7.6.4"
+  checksum: 10/782bb70ba5814b06371235dd2125e595805d9249c852793905500650b25c1720ae81ddc04ba59a97d02c6168016901746f766be743a4a157e6d3e373565b4d80
   languageName: node
   linkType: hard
 
 "tldts-icann@npm:^7.4.19":
-  version: 7.6.3
-  resolution: "tldts-icann@npm:7.6.3"
+  version: 7.6.4
+  resolution: "tldts-icann@npm:7.6.4"
   dependencies:
-    tldts-core: "npm:^7.6.3"
-  checksum: 10/c7f89bf90b04694e396003fb2a45e77721f1047dc4a334fe190a429669fb4b1ddd51c154851c84e38b9db6803adb157ae1da4a7874ca3146184655e665fa8ded
+    tldts-core: "npm:^7.6.4"
+  checksum: 10/c88f656fe284c602036603035c6a305bcdcc32a388550fd48ad0045e451e8fd043ca80e25fa393e892f62de99a88b4e461732fdec532630c8f5dbf4fc3e7a788
   languageName: node
   linkType: hard
 
@@ -4025,18 +4024,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ws@npm:^7.5.11":
-  version: 7.5.14
-  resolution: "ws@npm:7.5.14"
+"ws@npm:^8.0.0":
+  version: 8.23.1
+  resolution: "ws@npm:8.23.1"
   peerDependencies:
     bufferutil: ^4.0.1
-    utf-8-validate: ^5.0.2
+    utf-8-validate: ">=5.0.2"
   peerDependenciesMeta:
     bufferutil:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10/d79f6836b0571bea996397339b056425cf4678d4bc39661030ed6f02d39c2581853016cd9c3225847a40a184a1ffde3be10cd6874f1a6dbfe1c4130a690985d1
+  checksum: 10/298cbfe36403a85d5bba2fc1dbf389c32d30b206450bfebd27ae3d2b3f137d5d67c35615e8cc027391ce7238669f0883bce32c8489c7c2f7fe724c38023d66c2
   languageName: node
   linkType: hard
 
