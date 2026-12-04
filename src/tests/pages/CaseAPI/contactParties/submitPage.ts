@@ -31,36 +31,26 @@ const submitPage: SubmitPage = {
     accessibilityTest: boolean,
     subjectName: string,
   ): Promise<void> {
-    const pageHintRegex = new RegExp(
-      `${submit_content.title}|${partiesToContact_content.pageHintCICA}`,
-    );
     await page.waitForSelector(
-      `span.text-16:text-is("${submit_content.textOnPage1}")`,
+      `.govuk-caption-l:text-is("${submit_content.title}")`,
+    );
+    const selectedParties = page.locator(
+      'ccd-field-read[field_id="contactPartiesDocumentsReviewSelectedParties"]',
+    );
+    const messageField = page.locator(
+      'ccd-field-read[field_id="contactPartiesDocumentsReviewMessage"]',
     );
     await Promise.all([
-      expect(page.locator(".govuk-heading-l")).toHaveText(pageHintRegex),
+      expect(page.locator(".govuk-heading-l")).toHaveText(submit_content.subTitle),
       expect(page.locator("markdown > h3")).toHaveText(`${subjectName}`),
       expect(page.locator("markdown > p").nth(0)).toHaveText(
         partiesToContact_content.caseReference + caseNumber,
       ),
-      expect(page.locator(".heading-h2").nth(0)).toHaveText(
-        submit_content.subTitle,
-      ),
-      expect(page.locator("span.text-16").nth(0)).toHaveText(
+      expect(selectedParties.locator(".case-field__label")).toHaveText(
         submit_content.textOnPage1,
       ),
-      commonHelpers.checkVisibleAndPresent(
-        page.locator(`span.text-16:text-is("${submit_content.textOnPage2}")`),
-        4,
-      ),
-      commonHelpers.checkVisibleAndPresent(
-        page.locator(
-          `span.text-16:text-is("${partiesToContact_content.textOnPage6}")`,
-        ),
-        1,
-      ),
-      expect(page.locator("span.text-16").nth(1)).toHaveText(
-        submit_content.textOnPage4,
+      expect(messageField.locator(".case-field__label")).toHaveText(
+        submit_content.textOnPage2,
       ),
       commonHelpers.checkForButtons(
         page,
@@ -75,25 +65,24 @@ const submitPage: SubmitPage = {
   },
 
   async checkValidInfo(page: Page, user: string): Promise<void> {
-    const textToCheck =
-      user === "respondent"
-        ? partiesToContact_content.textOnPage7
-        : partiesToContact_content.textOnPage4;
-    await Promise.all([
-      ...Array.from({ length: 3 }, (_, index) => {
-        const textOnPage = (partiesToContact_content as any)[
-          `textOnPage${index + 1}`
-        ];
-        return commonHelpers.checkVisibleAndPresent(
-          page.locator(`span.text-16:text-is("${textOnPage}")`),
-          1,
-        );
-      }),
-    ]);
-    commonHelpers.checkVisibleAndPresent(
-      page.locator(`span.text-16:text-is("${textToCheck}")`),
+    await commonHelpers.checkVisibleAndPresent(
+      page.locator(
+        'td ccd-read-fixed-list-field > span:text-is("A - Application Form")',
+      ),
       1,
     );
+    const recipientsField = page.locator(
+      'ccd-field-read[field_id="contactPartiesDocumentsReviewSelectedParties"] .case-field__value span',
+    );
+    await Promise.all([
+      expect(recipientsField).toContainText(submit_content.textOnPage3),
+
+      expect(recipientsField).toContainText(submit_content.textOnPage4),
+
+      expect(recipientsField).toContainText(submit_content.textOnPage5),
+
+      expect(recipientsField).toContainText(submit_content.textOnPage6),
+    ]);
   },
 
   async continueOn(page: Page): Promise<void> {
