@@ -640,3 +640,63 @@ test.describe("Review and Process  New Case and Provide Directions - Legal Offic
   });
 });
 
+test("Task completion: Accessibility test / Review New Case and Provide Directions - Legal Officer : Accessibility test @accessibility", async ({
+  page,
+}) => {
+  test.setTimeout(8 * 60 * 1000);
+  const subjectName = `Subject AutoTesting${commonHelpers.randomLetters(5)}`;
+  const caseNumber75 = await createCaseViaApi(page, subjectName);
+  await commonHelpers.chooseEventFromDropdown(page, events_content.buildCase);
+  await buildCase.buildCase(page, false, caseNumber75, subjectName);
+  await task.removeTask(
+    page,
+    caseNumber75,
+    taskNames_content.issueCaseToRespondentTask,
+    subjectName,
+    waUsers_content.userRoleAdmin,
+  );
+  await commonHelpers.chooseEventFromDropdown(
+    page,
+    "Refer case to legal officer",
+  );
+  await referCaseToLegalOfficer.referCaseToLegalOfficer(
+    page,
+    true,
+    "New case",
+    false,
+    caseNumber75,
+    subjectName,
+  );
+  await task.initiateTask(
+    page,
+    waUsers_content.userRoleLO,
+    "Link: Assign Task to Me and Go To Task",
+    true,
+    caseNumber75,
+    taskNames_content.reviewNewCaseLO,
+    priorityReview,
+    authors_content.assignedUserLO,
+    numberOfDaysReview,
+    "Orders: Create and send order",
+    states_content.caseManagementState,
+    subjectName,
+  );
+  await createAndSendOrder.createAndSendOrder(
+    page,
+    false,
+    false,
+    false,
+    "CIC7 - ME Dmi Reports",
+    caseNumber75,
+    "DraftOrder",
+    subjectName,
+  );
+  await task.checkCompletedTask(
+    page,
+    false,
+    taskNames_content.reviewNewCaseLO,
+    caseNumber75,
+    states_content.caseManagementState,
+    subjectName,
+  );
+});
