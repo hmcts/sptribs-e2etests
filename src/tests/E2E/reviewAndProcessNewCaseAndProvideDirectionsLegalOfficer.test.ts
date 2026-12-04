@@ -686,7 +686,7 @@ test("Task completion: Accessibility test / Review New Case and Provide Directio
     false,
     false,
     false,
-    "CIC3 - Rule 27",
+    "CIC7 - ME Dmi Reports",
     caseNumber75,
     "DraftOrder",
     subjectName,

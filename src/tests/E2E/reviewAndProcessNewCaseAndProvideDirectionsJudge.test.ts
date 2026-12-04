@@ -30,7 +30,7 @@ test.describe("Review New Case and Provide Directions - Judge @CaseAPI ", (): vo
     test.setTimeout(10 * 60 * 1000);
     await testDataCleanUp(page, waUsers_content.userRoleAdmin);
   });
-  test("Task is completable via next steps link - assign to me and go to task / Create Draft order CIC3 - Rule 27 @CaseAPI2", async ({
+  test("Task is completable via next steps link - assign to me and go to task / Create Draft order CIC7 - ME Dmi Reports @CaseAPI2", async ({
     page,
   }) => {
     const subjectName = `Subject AutoTesting${commonHelpers.randomLetters(5)}`;
@@ -72,7 +72,7 @@ test.describe("Review New Case and Provide Directions - Judge @CaseAPI ", (): vo
       false,
       false,
       true,
-      "CIC3 - Rule 27",
+      "CIC7 - ME Dmi Reports",
       caseNumber62,
       "DraftOrder",
       subjectName,
@@ -616,7 +616,7 @@ test("Task completion: Accessibility test / Review New Case and Provide Directio
     false,
     false,
     false,
-    "CIC3 - Rule 27",
+    "CIC7 - ME Dmi Reports",
     caseNumber68,
     "UploadOrder",
     subjectName,
