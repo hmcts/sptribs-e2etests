@@ -8,12 +8,12 @@ const cicaReferenceContent = {
   errorBanner: "There is a problem",
   selectionError: "Enter CICA reference number",
   pageTitleCy:
-    "Nodwch eich Cyfeirnod Awdurdod Digolledu am Anafiadau Troseddol",
+    "Rhowch eich cyfeirnod Awdurdod Digolledu am Anafiadau Troseddol (CICA)",
   hintTextCy1:
-    "Gallwch ddod o hyd i hwn ar unrhyw ohebiaeth rydych wedi'i derbyn gan ADAT",
+    "Gallwch ddod o hyd i hwn ar unrhyw ohebiaeth rydych wedi'i derbyn gan CICA",
   hintTextCy2:
-    "Mae cyfeirnodau ADAT yn dechrau gyda’r lythyren X neu G",
-  subHeadingCy1: "Cyfeirnod ADAT",
+    "Mae cyfeirnodau CICA yn dechrau gyda’r lythyren X neu G",
+  subHeadingCy1: "Cyfeirnod CICA",
   buttonCy: "Parhau",
   errorBannerCy: "Mae yna broblem",
   selectionErrorCy: "Nodwch gyfeirnod ADAT",

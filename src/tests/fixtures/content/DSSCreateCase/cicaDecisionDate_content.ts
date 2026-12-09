@@ -12,10 +12,10 @@ const cicaDecisionDateContent = {
   inlineValidDateError:
     "Date of CICA initial review decision letter must be a real date and must include a day, month and year",
   pageTitleCy:
-    "Rhowch ddyddiad eich llythyr penderfyniad adolygu cychwynnol yr Awdurdod Digolledu am Anafiadau Troseddol",
+    "Rhowch ddyddiad eich llythyr adolygiad cychwynnol o benderfyniad yr Awdurdod Digolledu am Anafiadau Troseddol (CICA)",
   hintTextCy1:
-    "Gallwch ddod o hyd iddo ar eich llythyr penderfyniad adolygu cychwynnol ADAT",
-  subHeadingCy1: "Dyddiad llythyr penderfyniad adolygu cychwynnol ADAT",
+    "Gallwch ddod o hyd iddo ar eich llythyr adolygiad cychwynnol o benderfyniad CICA",
+  subHeadingCy1: "Dyddiad llythyr adolygiad cychwynnol o benderfyniad CICA",
   buttonCy: "Parhau",
   errorBannerCy: "Mae yna broblem",
   dateErrorCy:
