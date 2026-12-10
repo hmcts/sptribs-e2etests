@@ -74,5 +74,5 @@
     "@sentry/node": "11.23.0",
     "cross-spawn": "^7.1.0"
   },
-  "packageManager": "yarn@4.9.4"
+  "packageManager": "yarn@4.19.0"
 }
