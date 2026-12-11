@@ -75,7 +75,7 @@ const editCaseRepresentativeDetailsObjectPage: EditCaseRepresentativeDetailsObje
           const textOnPage = (
             editCaseRepresentativeDetailsObjectContent as any
           )[`textOnPage${index + 1}`];
-          return expect(page.locator(".form-label").nth(index)).toHaveText(
+          return expect(page.locator(".govuk-label").nth(index)).toHaveText(
             textOnPage,
           );
         }),
@@ -137,7 +137,7 @@ const editCaseRepresentativeDetailsObjectPage: EditCaseRepresentativeDetailsObje
       if (contactPreference === "Email") {
         await page.click(this.selectEmail);
         await page.click(this.selectEmail); // needs to double-click due to EXUI
-        await expect(page.locator(".form-label").nth(10)).toHaveText(
+        await expect(page.locator(".govuk-label").nth(10)).toHaveText(
           editCaseRepresentativeDetailsObjectContent.textOnPage11,
         );
         await page.fill(
@@ -151,7 +151,7 @@ const editCaseRepresentativeDetailsObjectPage: EditCaseRepresentativeDetailsObje
           expect(page.locator(".heading-h2")).toHaveText(
             editCaseRepresentativeDetailsObjectContent.subTitle1,
           ),
-          expect(page.locator(".form-label").nth(10)).toHaveText(
+          expect(page.locator(".govuk-label").nth(10)).toHaveText(
             editCaseRepresentativeDetailsObjectContent.textOnPage11,
           ),
           expect(page.locator(".manual-link")).toHaveText(

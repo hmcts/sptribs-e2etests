@@ -77,7 +77,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -104,7 +104,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
           `textOnPage${index + 4}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -134,13 +134,13 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
             `textOnPage${index + 7}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             2,
           );
         }),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${createListingListingDetailsContent.textOnPage18}")`,
+            `.govuk-label:text-is("${createListingListingDetailsContent.textOnPage18}")`,
           ),
           1,
         ),

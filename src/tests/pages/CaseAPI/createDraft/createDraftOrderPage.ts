@@ -46,7 +46,7 @@ const createDraftOrderPage: CreateDraftOrderPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${createDraftOrder_content.textOnPage2}")`,
+          `.govuk-label:text-is("${createDraftOrder_content.textOnPage2}")`,
         ),
         1,
       ),

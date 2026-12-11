@@ -48,7 +48,7 @@ const createListingOtherInformationPage: CreateListingOtherInformationPage = {
       expect(page.locator("markdown > p").nth(1)).toHaveText(
         createListingOtherInformationContent.textOnPage1,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         createListingOtherInformationContent.textOnPage2,
       ),
       commonHelpers.checkForButtons(

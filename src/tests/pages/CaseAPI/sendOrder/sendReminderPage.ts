@@ -35,7 +35,7 @@ const sendReminderPage: SendReminderPage = {
     subjectName: string,
   ): Promise<void> {
     await page.waitForSelector(
-      `.form-label:text-is("${sendReminder_content.textOnPage1}")`,
+      `.govuk-label:text-is("${sendReminder_content.textOnPage1}")`,
     );
     await Promise.all([
       commonHelpers.checkVisibleAndPresent(
@@ -53,7 +53,7 @@ const sendReminderPage: SendReminderPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -83,7 +83,7 @@ const sendReminderPage: SendReminderPage = {
               `textOnPage${index + 4}`
             ];
             return commonHelpers.checkVisibleAndPresent(
-              page.locator(`.form-label:text-is("${textOnPage}")`),
+              page.locator(`.govuk-label:text-is("${textOnPage}")`),
               1,
             );
           }),

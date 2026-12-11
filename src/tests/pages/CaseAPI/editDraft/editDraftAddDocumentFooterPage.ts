@@ -54,7 +54,7 @@ const editDraftAddDocumentFooterPage: EditDraftAddDocumentFooterPage = {
       }),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${editDraftAddDocumentFooterContent.textOnPage3}")`,
+          `.govuk-label:text-is("${editDraftAddDocumentFooterContent.textOnPage3}")`,
         ),
         1,
       ),

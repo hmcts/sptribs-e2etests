@@ -39,7 +39,7 @@ const postponeHearingSelectHearingPage: PostponeHearingSelectHearingPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         postponeHearingSelectHearingContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         postponeHearingSelectHearingContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

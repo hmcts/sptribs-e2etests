@@ -82,7 +82,7 @@ const uploadOrderPage: UploadOrderPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `span.form-label:text-is("${uploadOrder_Content.textOnPage8}")`,
+          `span.govuk-label:text-is("${uploadOrder_Content.textOnPage8}")`,
         ),
         1,
       ),

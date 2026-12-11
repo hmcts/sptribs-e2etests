@@ -53,7 +53,7 @@ const addDocumentFooterPage: AddDocumentFooterPage = {
       }),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${addDocumentFooterPage_content.textOnPage3}")`,
+          `.govuk-label:text-is("${addDocumentFooterPage_content.textOnPage3}")`,
         ),
         1,
       ),

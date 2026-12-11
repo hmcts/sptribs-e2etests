@@ -22,7 +22,7 @@ type CaseApplicantDetailsObjectPage = {
 };
 
 const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   findAddress: ".button-30",
   fullName: "#cicCaseApplicantFullName",
   phoneNumber: "#cicCaseApplicantPhoneNumber",
@@ -46,7 +46,7 @@ const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -74,7 +74,7 @@ const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
     if (contactPreference === "Email") {
       await page.click(this.selectEmail);
       await page.click(this.selectEmail); // needs to double-click due to EXUI
-      await expect(page.locator(".form-label").nth(17)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(17)).toHaveText(
         caseApplicantDetailsObject_content.textOnPage10,
       );
       await page.fill(
@@ -88,7 +88,7 @@ const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
         expect(page.locator(".heading-h2")).toHaveText(
           caseApplicantDetailsObject_content.subTitle1,
         ),
-        expect(page.locator(".form-label").nth(9)).toHaveText(
+        expect(page.locator(".govuk-label").nth(9)).toHaveText(
           caseApplicantDetailsObject_content.textOnPage11,
         ),
         expect(page.locator(".manual-link")).toHaveText(

@@ -64,7 +64,7 @@ const partiesToContactPage: PartiesToContactPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -79,7 +79,7 @@ const partiesToContactPage: PartiesToContactPage = {
       ),
     ]);
     await commonHelpers.checkVisibleAndPresent(
-      await page.locator(`.form-label:text-is("${textToCheck}")`),
+      await page.locator(`.govuk-label:text-is("${textToCheck}")`),
       1,
     );
     if (accessibilityTest) {

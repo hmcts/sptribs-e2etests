@@ -51,7 +51,7 @@ const selectDocumentsPage: SelectDocumentsPage = {
           1,
         );
       }),
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         selectDocument_content.textOnPage3,
       ),
       commonHelpers.checkForButtons(

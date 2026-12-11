@@ -44,7 +44,7 @@ const hearingOptionsRegionData: HearingOptionsRegionDataPage = {
       expect(page.locator("markdown > p")).toContainText(
         addCaseNotes_content.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         hearingOptionsRegionDataContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

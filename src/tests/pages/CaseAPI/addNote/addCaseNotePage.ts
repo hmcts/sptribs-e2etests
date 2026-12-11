@@ -40,7 +40,7 @@ const addCaseNotePage: AddCaseNotePage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${addCaseNotes_content.textOnPage1}")`,
+          `.govuk-label:text-is("${addCaseNotes_content.textOnPage1}")`,
         ),
         1,
       ),

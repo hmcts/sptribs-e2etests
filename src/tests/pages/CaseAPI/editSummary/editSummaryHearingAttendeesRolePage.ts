@@ -50,7 +50,7 @@ const editSummaryHearingAttendeesRolePage: EditSummaryHearingAttendeesRolePage =
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
-              `#roles > fieldset > div > label.form-label:text-is("${textOnPage}")`,
+              `#roles > fieldset > div > label.govuk-label:text-is("${textOnPage}")`,
             ),
             1,
           );

@@ -73,7 +73,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
       expect(page.locator(".case-field__label").nth(2)).toHaveText(
         editListingListingDetailsContent.textOnPage1,
       ),
-      expect(page.locator(".form-label").nth(2)).toHaveText(
+      expect(page.locator(".govuk-label").nth(2)).toHaveText(
         editListingListingDetailsContent.textOnPage2,
       ),
       expect(page.locator("markdown > h4")).toHaveText(
@@ -84,7 +84,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
           `textOnPage${index + 4}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -93,7 +93,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
           `textOnPage${index + 13}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -102,7 +102,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
           `textOnPage${index + 6}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

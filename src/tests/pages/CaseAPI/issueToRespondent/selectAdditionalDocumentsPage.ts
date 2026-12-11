@@ -34,7 +34,7 @@ const selectAdditionalDocuments: SelectAdditionalDocumentsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         selectAdditionalDocuments_content.caseReference + caseNumber,
       ),
-      expect(page.locator("label.form-label")).toContainText(
+      expect(page.locator("label.govuk-label")).toContainText(
         path.basename(config.testPdfFile) + " A - Application Form",
       ),
     ]);

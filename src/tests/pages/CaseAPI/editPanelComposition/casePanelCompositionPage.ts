@@ -55,13 +55,13 @@ const casePanelCompositionPage: CasePanelCompositionPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${caseEditPanelComposition_content.pageSubTitle2}")`,
+          `.govuk-label:text-is("${caseEditPanelComposition_content.pageSubTitle2}")`,
         ),
         1,
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${caseEditPanelComposition_content.textOnPage2}")`,
+          `.govuk-label:text-is("${caseEditPanelComposition_content.textOnPage2}")`,
         ),
         1,
       ),
@@ -83,7 +83,7 @@ const casePanelCompositionPage: CasePanelCompositionPage = {
       if (panel3 !== null) {
         await commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${caseEditPanelComposition_content.pageSubTitle3}")`,
+            `.govuk-label:text-is("${caseEditPanelComposition_content.pageSubTitle3}")`,
           ),
           1,
         );
