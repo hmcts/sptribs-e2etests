@@ -28,7 +28,7 @@ type CaseRepresentativeDetailsObjectPage = {
 
 const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
   {
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     findAddress: ".button-30",
     fullName: "#cicCaseRepresentativeFullName",
     orgName: "#cicCaseRepresentativeOrgName",
@@ -58,7 +58,7 @@ const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
           const textOnPage = (caseRepresentativeDetailsObject_content as any)[
             `textOnPage${index + 1}`
           ];
-          return expect(page.locator(".form-label").nth(index)).toHaveText(
+          return expect(page.locator(".govuk-label").nth(index)).toHaveText(
             textOnPage,
           );
         }),
@@ -93,7 +93,7 @@ const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
       if (contactPreference === "Email") {
         await page.click(this.selectEmail);
         await page.click(this.selectEmail); // needs to double-click due to EXUI
-        await expect(page.locator(".form-label").nth(10)).toHaveText(
+        await expect(page.locator(".govuk-label").nth(10)).toHaveText(
           caseRepresentativeDetailsObject_content.textOnPage11,
         );
         await page.fill(
@@ -107,7 +107,7 @@ const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
           expect(page.locator(".heading-h2")).toHaveText(
             caseRepresentativeDetailsObject_content.subTitle1,
           ),
-          expect(page.locator(".form-label").nth(10)).toHaveText(
+          expect(page.locator(".govuk-label").nth(10)).toHaveText(
             caseRepresentativeDetailsObject_content.textOnPage11,
           ),
           expect(page.locator(".manual-link")).toHaveText(

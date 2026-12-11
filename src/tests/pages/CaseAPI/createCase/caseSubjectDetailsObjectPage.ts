@@ -29,7 +29,7 @@ type CaseSubjectDetailsObjectPage = {
 };
 
 const caseSubjectDetailsObjectPage: CaseSubjectDetailsObjectPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   findAddress: ".button-30",
   fullName: "#cicCaseFullName",
   phoneNumber: "#cicCasePhoneNumber",
@@ -48,11 +48,14 @@ const caseSubjectDetailsObjectPage: CaseSubjectDetailsObjectPage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseSubjectDetailsObject_content.pageHint,
       ),
-      ...Array.from({ length: 7 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toHaveText(
+        caseSubjectDetailsObject_content.hintText,
+      ),
+      ...Array.from({ length: 6 }, (_, index) => {
         const textOnPage = (caseSubjectDetailsObject_content as any)[
           `textOnPage${index + 1}`
         ];
-        return expect(page.locator(".form-label").nth(index)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index)).toHaveText(
           textOnPage,
         );
       }),
@@ -66,7 +69,7 @@ const caseSubjectDetailsObjectPage: CaseSubjectDetailsObjectPage = {
         const textOnPage = (caseSubjectDetailsObject_content as any)[
           `textOnPage${index + 8}`
         ];
-        return expect(page.locator(".form-label").nth(index + 14)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index + 14)).toHaveText(
           textOnPage,
         );
       }),

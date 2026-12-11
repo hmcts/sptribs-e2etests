@@ -29,7 +29,7 @@ const selectDraftOrderPage: SelectDraftOrderPage = {
     subjectName: string,
   ): Promise<void> {
     await page.waitForSelector(
-      `.form-label:text-is("${selectDraftOrder_content.textOnPage1}")`,
+      `.govuk-label:text-is("${selectDraftOrder_content.textOnPage1}")`,
     );
     await Promise.all([
       commonHelpers.checkVisibleAndPresent(

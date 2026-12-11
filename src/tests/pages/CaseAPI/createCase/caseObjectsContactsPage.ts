@@ -36,7 +36,7 @@ const caseObjectsContactsPage: CaseObjectsContactsPage = {
         const textOnPage = (caseObjectsContacts_content as any)[
           `textOnPage${index + 1}`
         ];
-        return expect(page.locator(".form-label").nth(index)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index)).toHaveText(
           textOnPage,
         );
       }),

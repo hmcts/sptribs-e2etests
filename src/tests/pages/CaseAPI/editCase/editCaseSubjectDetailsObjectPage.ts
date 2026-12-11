@@ -81,7 +81,7 @@ const editCaseSubjectDetailsObjectPage: EditCaseSubjectDetailsObjectPage = {
         const textOnPage = (editCaseSubjectDetailsObjectContent as any)[
           `textOnPage${index + 1}`
         ];
-        return expect(page.locator(".form-label").nth(index)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index)).toHaveText(
           textOnPage,
         );
       }),
@@ -92,7 +92,7 @@ const editCaseSubjectDetailsObjectPage: EditCaseSubjectDetailsObjectPage = {
         const textOnPage = (editCaseSubjectDetailsObjectContent as any)[
           `textOnPage${index + 8}`
         ];
-        return expect(page.locator(".form-label").nth(index + 14)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index + 14)).toHaveText(
           textOnPage,
         );
       }),

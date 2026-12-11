@@ -61,7 +61,7 @@ const removeStayPage: RemoveStayPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -80,7 +80,7 @@ const removeStayPage: RemoveStayPage = {
     if (removeReason === "Other") {
       await commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${removeStay_content.textOnPage10}")`,
+          `.govuk-label:text-is("${removeStay_content.textOnPage10}")`,
         ),
         1,
       );

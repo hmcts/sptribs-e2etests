@@ -42,7 +42,7 @@ const selectDocumentsPage: SelectCaseDocumentsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         selectCaseDocuments_content.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toContainText(
+      expect(page.locator(".govuk-label")).toContainText(
         selectCaseDocuments_content.textOnPage1,
       ),
       commonHelpers.checkForButtons(

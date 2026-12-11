@@ -74,37 +74,37 @@ const editCaseFurtherDetailsObjectPage: editCaseDSSFurtherDetailsObjectPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editCaseFurtherDetailsObjectContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         editCaseFurtherDetailsObjectContent.textOnPage1,
       ),
-      expect(page.locator(".form-label").nth(1)).toHaveText(
+      expect(page.locator(".govuk-label").nth(1)).toHaveText(
         editCaseFurtherDetailsObjectContent.textOnPage2,
       ),
-      expect(page.locator(".form-label").nth(2)).toHaveText(
+      expect(page.locator(".govuk-label").nth(2)).toHaveText(
         editCaseFurtherDetailsObjectContent.textOnPage3,
       ),
-      expect(page.locator(".form-label").nth(3)).toHaveText(
+      expect(page.locator(".govuk-label").nth(3)).toHaveText(
         editCaseFurtherDetailsObjectContent.yes,
       ),
-      expect(page.locator(".form-label").nth(4)).toHaveText(
+      expect(page.locator(".govuk-label").nth(4)).toHaveText(
         editCaseFurtherDetailsObjectContent.no,
       ),
-      expect(page.locator(".form-label").nth(5)).toHaveText(
+      expect(page.locator(".govuk-label").nth(5)).toHaveText(
         editCaseFurtherDetailsObjectContent.textOnPage5,
       ),
-      expect(page.locator(".form-label").nth(6)).toHaveText(
+      expect(page.locator(".govuk-label").nth(6)).toHaveText(
         editCaseFurtherDetailsObjectContent.yes,
       ),
-      expect(page.locator(".form-label").nth(7)).toHaveText(
+      expect(page.locator(".govuk-label").nth(7)).toHaveText(
         editCaseFurtherDetailsObjectContent.no,
       ),
-      expect(page.locator(".form-label").nth(8)).toHaveText(
+      expect(page.locator(".govuk-label").nth(8)).toHaveText(
         editCaseFurtherDetailsObjectContent.textOnPage6,
       ),
-      expect(page.locator(".form-label").nth(9)).toHaveText(
+      expect(page.locator(".govuk-label").nth(9)).toHaveText(
         editCaseFurtherDetailsObjectContent.yes,
       ),
-      expect(page.locator(".form-label").nth(10)).toHaveText(
+      expect(page.locator(".govuk-label").nth(10)).toHaveText(
         editCaseFurtherDetailsObjectContent.no,
       ),
       commonHelpers.checkForButtons(
@@ -145,7 +145,7 @@ const editCaseFurtherDetailsObjectPage: editCaseDSSFurtherDetailsObjectPage = {
     await page.selectOption(this.caseRegion, caseRegionSelection);
     if (claimsLinked) {
       await page.click(this.claimLinkedYes);
-      await expect(page.locator(".form-label").nth(5)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(5)).toHaveText(
         editCaseFurtherDetailsObjectContent.textOnPage4,
       );
       await page.fill(this.CICAReferenceNumber, "1");
@@ -162,13 +162,13 @@ const editCaseFurtherDetailsObjectPage: editCaseDSSFurtherDetailsObjectPage = {
     } else {
       await page.click(this.tribunalFormInTimeNo);
       await Promise.all([
-        expect(page.locator(".form-label").nth(12)).toHaveText(
+        expect(page.locator(".govuk-label").nth(12)).toHaveText(
           editCaseFurtherDetailsObjectContent.textOnPage7,
         ),
-        expect(page.locator(".form-label").nth(13)).toHaveText(
+        expect(page.locator(".govuk-label").nth(13)).toHaveText(
           editCaseFurtherDetailsObjectContent.yes,
         ),
-        expect(page.locator(".form-label").nth(14)).toHaveText(
+        expect(page.locator(".govuk-label").nth(14)).toHaveText(
           editCaseFurtherDetailsObjectContent.no,
         ),
       ]);

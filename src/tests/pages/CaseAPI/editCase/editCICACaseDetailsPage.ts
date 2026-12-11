@@ -40,7 +40,7 @@ const editCicaCaseDetailsPage: EditCicaCaseDetailsPage = {
         editCicaCaseDetails_content.caseReference + caseNumber,
       ),
 
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         editCicaCaseDetails_content.textOnPage1,
       ),
       ...Array.from({ length: 3 }, (_, index) => {
@@ -48,7 +48,7 @@ const editCicaCaseDetailsPage: EditCicaCaseDetailsPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

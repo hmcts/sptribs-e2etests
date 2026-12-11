@@ -46,7 +46,7 @@ const createOrderPage: CreateOrderPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${createOrderPage_content.textOnPage2}")`,
+          `.govuk-label:text-is("${createOrderPage_content.textOnPage2}")`,
         ),
         1,
       ),

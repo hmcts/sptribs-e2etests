@@ -14,7 +14,7 @@ type CaseCICADecisionDatePage = {
 };
 
 const caseCICADecisionDatePage: CaseCICADecisionDatePage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   day: "#cicCaseInitialCicaDecisionDate-day",
   month: "#cicCaseInitialCicaDecisionDate-month",
   year: "#cicCaseInitialCicaDecisionDate-year",
@@ -27,12 +27,15 @@ const caseCICADecisionDatePage: CaseCICADecisionDatePage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseCICADecisionDate_content.pageHint,
       ),
-      ...Array.from({ length: 4 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toHaveText(
+        caseCICADecisionDate_content.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (caseCICADecisionDate_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label.govuk-date-input__label:text-is("${textOnPage}")`),
           1,
         );
       }),

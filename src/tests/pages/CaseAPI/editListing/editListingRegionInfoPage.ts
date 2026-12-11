@@ -50,7 +50,7 @@ const editListingRegionInfoPage: EditListingRegionInfoPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editListingRegionInfoContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         editListingRegionInfoContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

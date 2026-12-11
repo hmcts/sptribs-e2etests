@@ -77,7 +77,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
       expect(page.locator(".case-field__label").nth(2)).toHaveText(
         createSummaryListingDetailsContent.textOnPage1,
       ),
-      expect(page.locator(".form-label").nth(2)).toHaveText(
+      expect(page.locator(".govuk-label").nth(2)).toHaveText(
         createSummaryListingDetailsContent.textOnPage2,
       ),
       expect(page.locator("markdown > h4")).toHaveText(
@@ -88,7 +88,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
           `textOnPage${index + 4}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -97,7 +97,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
           `textOnPage${index + 13}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -121,7 +121,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
             `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),
@@ -136,7 +136,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
             `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             4,
           );
         }),
@@ -148,13 +148,13 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
         ),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${createSummaryListingDetailsContent.additionalHearingDate}")`,
+            `.govuk-label:text-is("${createSummaryListingDetailsContent.additionalHearingDate}")`,
           ),
           3,
         ),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${createSummaryListingDetailsContent.additionalHearingDateTime}")`,
+            `.govuk-label:text-is("${createSummaryListingDetailsContent.additionalHearingDateTime}")`,
           ),
           3,
         ),

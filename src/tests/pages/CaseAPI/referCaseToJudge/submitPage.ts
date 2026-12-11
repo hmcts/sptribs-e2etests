@@ -51,12 +51,12 @@ const submitPage: SubmitPage = {
         1,
       ),
       commonHelpers.checkVisibleAndPresent(
-        page.locator(`.form-label:text-is("${submitContent.textOnPage3}")`),
+        page.locator(`.govuk-label:text-is("${submitContent.textOnPage3}")`),
         1,
       ),
       expect(page.locator(".form-hint")).toHaveText(submitContent.textOnPage4),
       commonHelpers.checkVisibleAndPresent(
-        page.locator(`.form-label:text-is("${submitContent.textOnPage5}")`),
+        page.locator(`.govuk-label:text-is("${submitContent.textOnPage5}")`),
         1,
       ),
       commonHelpers.checkForButtons(

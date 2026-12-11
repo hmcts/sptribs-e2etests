@@ -51,7 +51,7 @@ const editListingOtherInformationPage: EditListingOtherInformationPage = {
       expect(page.locator("markdown > p").nth(2)).toHaveText(
         editListingOtherInformationContent.textOnPage2,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         editListingOtherInformationContent.textOnPage3,
       ),
       commonHelpers.checkForButtons(

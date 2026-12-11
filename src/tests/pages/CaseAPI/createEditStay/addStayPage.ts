@@ -59,7 +59,7 @@ const addStayPage: AddStayPage = {
       ...Array.from({ length: 13 }, (_, index: number) => {
         const textOnPage = (addStay_content as any)[`textOnPage${index + 1}`];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -81,7 +81,7 @@ const addStayPage: AddStayPage = {
     }
     if (stayReason === "Other") {
       await commonHelpers.checkVisibleAndPresent(
-        page.locator(`.form-label:text-is("${addStay_content.textOnPage14}")`),
+        page.locator(`.govuk-label:text-is("${addStay_content.textOnPage14}")`),
         1,
       );
       await page.fill(`#stayFlagType`, addStay_content.otherText);

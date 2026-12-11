@@ -70,7 +70,7 @@ const uploadDocumentsPage: UploadDocumentsPage = {
           `textOnPage${index + 4}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

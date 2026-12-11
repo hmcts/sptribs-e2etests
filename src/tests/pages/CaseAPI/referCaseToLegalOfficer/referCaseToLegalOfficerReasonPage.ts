@@ -38,7 +38,7 @@ const referCaseToLegalOfficerReasonPage: ReferCaseToLegalOfficerReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         referCaseToLegalOfficerReasonContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         referCaseToLegalOfficerReasonContent.textOnPage1,
       ),
       commonHelpers.checkForButtons(
@@ -49,7 +49,7 @@ const referCaseToLegalOfficerReasonPage: ReferCaseToLegalOfficerReasonPage = {
       ),
     ]);
     await page.selectOption("#referToLegalOfficerReferralReason", "Other");
-    await expect(page.locator(".form-label").nth(1)).toHaveText(
+    await expect(page.locator(".govuk-label").nth(1)).toHaveText(
       referCaseToLegalOfficerReasonContent.textOnPage2,
     );
     if (accessibilityTest) {

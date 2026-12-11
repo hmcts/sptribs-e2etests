@@ -52,7 +52,7 @@ const closeCaseNotifyPage: CloseCaseNotifyPage = {
       await Promise.all([
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${closeCaseNotifyPage_content.textOnPage2}")`,
+            `.govuk-label:text-is("${closeCaseNotifyPage_content.textOnPage2}")`,
           ),
           4,
         ),
@@ -61,7 +61,7 @@ const closeCaseNotifyPage: CloseCaseNotifyPage = {
             `textOnPage${index + 3}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),

@@ -54,7 +54,7 @@ const referCaseToJudgeReasonPage: ReferCaseToJudgeReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         referCaseToJudgeReasonContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         referCaseToJudgeReasonContent.textOnPage1,
       ),
       commonHelpers.checkForButtons(
@@ -65,7 +65,7 @@ const referCaseToJudgeReasonPage: ReferCaseToJudgeReasonPage = {
       ),
     ]);
     await page.selectOption("#referToJudgeReferralReason", "Other");
-    await expect(page.locator(".form-label").nth(1)).toHaveText(
+    await expect(page.locator(".govuk-label").nth(1)).toHaveText(
       referCaseToJudgeReasonContent.textOnPage2,
     );
     if (accessibilityTest) {

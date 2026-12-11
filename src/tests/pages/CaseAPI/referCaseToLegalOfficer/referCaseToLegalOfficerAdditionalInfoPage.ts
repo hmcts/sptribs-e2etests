@@ -42,7 +42,7 @@ const referCaseToLegalOfficerAdditionalInfoPage: ReferCaseToLegalOfficerAddition
           referCaseToLegalOfficerAdditionalInfoContent.caseReference +
             caseNumber,
         ),
-        expect(page.locator(".form-label")).toHaveText(
+        expect(page.locator(".govuk-label")).toHaveText(
           referCaseToLegalOfficerAdditionalInfoContent.textOnPage,
         ),
         commonHelpers.checkForButtons(

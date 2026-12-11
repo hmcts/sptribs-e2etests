@@ -66,7 +66,7 @@ const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -129,7 +129,7 @@ const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
     if (contactPreference === "Email") {
       await page.click(this.selectEmail);
       await page.click(this.selectEmail); // needs to double-click due to EXUI
-      await expect(page.locator(".form-label").nth(17)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(17)).toHaveText(
         editCaseApplicantDetailsObjectContent.textOnPage10,
       );
       await page.fill(
@@ -143,7 +143,7 @@ const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
         expect(page.locator(".heading-h2")).toHaveText(
           editCaseApplicantDetailsObjectContent.subTitle1,
         ),
-        expect(page.locator(".form-label").nth(9)).toHaveText(
+        expect(page.locator(".govuk-label").nth(9)).toHaveText(
           editCaseApplicantDetailsObjectContent.textOnPage11,
         ),
         expect(page.locator(".manual-link")).toHaveText(

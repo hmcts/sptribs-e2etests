@@ -321,13 +321,13 @@ const commonHelpers: CommonHelpers = {
           caseDocumentsUploadObject_content.subSubTitle1,
         );
       }
-      await expect(page.locator(".form-label").nth(0)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(0)).toHaveText(
         caseDocumentsUploadObject_content.textOnPage5,
       );
-      await expect(page.locator(".form-label").nth(1)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(1)).toHaveText(
         caseDocumentsUploadObject_content.textOnPage6,
       );
-      await expect(page.locator(".form-label").nth(2)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(2)).toHaveText(
         caseDocumentsUploadObject_content.textOnPage7,
       );
     } else {

@@ -41,7 +41,7 @@ const issueDecisionNotifyPage: IssueDecisionNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${issueDecisionNotifyPage_content.textOnPage2}")`,
+          `.govuk-label:text-is("${issueDecisionNotifyPage_content.textOnPage2}")`,
         ),
         4,
       ),
@@ -50,7 +50,7 @@ const issueDecisionNotifyPage: IssueDecisionNotifyPage = {
           `textOnPage${index + 3}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

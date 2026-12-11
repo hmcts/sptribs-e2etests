@@ -30,7 +30,7 @@ type CaseFurtherDetailsObjectPage = {
 };
 
 const caseFurtherDetailsObjectPage: CaseFurtherDetailsObjectPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   scheme: "#cicCaseSchemeCic",
   caseRegion: "#cicCaseRegionCIC",
   CICAReferenceNumber: "#cicCaseCicaReferenceNumber",
@@ -51,37 +51,37 @@ const caseFurtherDetailsObjectPage: CaseFurtherDetailsObjectPage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseFurtherDetailsObject_content.pageHint,
       ),
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         caseFurtherDetailsObject_content.textOnPage1,
       ),
-      expect(page.locator(".form-label").nth(1)).toHaveText(
+      expect(page.locator(".govuk-label").nth(1)).toHaveText(
         caseFurtherDetailsObject_content.textOnPage2,
       ),
-      expect(page.locator(".form-label").nth(2)).toHaveText(
+      expect(page.locator(".govuk-label").nth(2)).toHaveText(
         caseFurtherDetailsObject_content.textOnPage3,
       ),
-      expect(page.locator(".form-label").nth(3)).toHaveText(
+      expect(page.locator(".govuk-label").nth(3)).toHaveText(
         caseFurtherDetailsObject_content.yes,
       ),
-      expect(page.locator(".form-label").nth(4)).toHaveText(
+      expect(page.locator(".govuk-label").nth(4)).toHaveText(
         caseFurtherDetailsObject_content.no,
       ),
-      expect(page.locator(".form-label").nth(5)).toHaveText(
+      expect(page.locator(".govuk-label").nth(5)).toHaveText(
         caseFurtherDetailsObject_content.textOnPage5,
       ),
-      expect(page.locator(".form-label").nth(6)).toHaveText(
+      expect(page.locator(".govuk-label").nth(6)).toHaveText(
         caseFurtherDetailsObject_content.yes,
       ),
-      expect(page.locator(".form-label").nth(7)).toHaveText(
+      expect(page.locator(".govuk-label").nth(7)).toHaveText(
         caseFurtherDetailsObject_content.no,
       ),
-      expect(page.locator(".form-label").nth(8)).toHaveText(
+      expect(page.locator(".govuk-label").nth(8)).toHaveText(
         caseFurtherDetailsObject_content.textOnPage6,
       ),
-      expect(page.locator(".form-label").nth(9)).toHaveText(
+      expect(page.locator(".govuk-label").nth(9)).toHaveText(
         caseFurtherDetailsObject_content.yes,
       ),
-      expect(page.locator(".form-label").nth(10)).toHaveText(
+      expect(page.locator(".govuk-label").nth(10)).toHaveText(
         caseFurtherDetailsObject_content.no,
       ),
     ]);
@@ -103,7 +103,7 @@ const caseFurtherDetailsObjectPage: CaseFurtherDetailsObjectPage = {
     await page.selectOption(this.caseRegion, caseRegionSelection);
     if (claimsLinked) {
       await page.click(this.claimLinkedYes);
-      await expect(page.locator(".form-label").nth(5)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(5)).toHaveText(
         caseFurtherDetailsObject_content.textOnPage4,
       );
       await page.fill(this.CICAReferenceNumber, "1");
@@ -120,13 +120,13 @@ const caseFurtherDetailsObjectPage: CaseFurtherDetailsObjectPage = {
     } else {
       await page.click(this.tribunalFormInTimeNo);
       await Promise.all([
-        expect(page.locator(".form-label").nth(12)).toHaveText(
+        expect(page.locator(".govuk-label").nth(12)).toHaveText(
           caseFurtherDetailsObject_content.textOnPage7,
         ),
-        expect(page.locator(".form-label").nth(13)).toHaveText(
+        expect(page.locator(".govuk-label").nth(13)).toHaveText(
           caseFurtherDetailsObject_content.yes,
         ),
-        expect(page.locator(".form-label").nth(14)).toHaveText(
+        expect(page.locator(".govuk-label").nth(14)).toHaveText(
           caseFurtherDetailsObject_content.no,
         ),
       ]);

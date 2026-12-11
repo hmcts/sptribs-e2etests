@@ -39,7 +39,7 @@ const editSummarySelectHearingPage: EditSummarySelectHearingPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editSummarySelectHearingContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         editSummarySelectHearingContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

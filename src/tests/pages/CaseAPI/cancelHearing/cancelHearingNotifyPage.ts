@@ -40,7 +40,7 @@ const cancelHearingNotifyPage: CancelHearingNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${cancelHearingNotifyPageContent.textOnPage2}")`,
+          `.govuk-label:text-is("${cancelHearingNotifyPageContent.textOnPage2}")`,
         ),
         4,
       ),
@@ -49,7 +49,7 @@ const cancelHearingNotifyPage: CancelHearingNotifyPage = {
           `textOnPage${index + 3}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
