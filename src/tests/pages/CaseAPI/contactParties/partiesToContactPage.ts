@@ -23,7 +23,7 @@ type PartiesToContactPage = {
 };
 
 const partiesToContactPage: PartiesToContactPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   message: "#cicCaseNotifyPartyMessage",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",

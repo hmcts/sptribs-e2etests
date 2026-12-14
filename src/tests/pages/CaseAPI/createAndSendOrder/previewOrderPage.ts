@@ -27,7 +27,7 @@ type PreviewOrderPage = {
 
 const previewOrderPage: PreviewOrderPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(

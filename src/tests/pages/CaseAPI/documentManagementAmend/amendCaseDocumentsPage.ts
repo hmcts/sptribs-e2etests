@@ -20,7 +20,7 @@ type AmendCaseDocumentsPage = {
 };
 
 const amendDocumentsPage: AmendCaseDocumentsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
   dropdown: "#cicCaseSelectedDocumentCategory",

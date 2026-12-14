@@ -703,14 +703,14 @@ const submitPage: SubmitPage = {
     if (!(subCategory === "Fatal" || subCategory === "Minor")) {
       await commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage2}")`,
+          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage1}")`,
         ),
         2,
       );
     } else {
       await commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage2}")`,
+          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage1}")`,
         ),
         1,
       );
@@ -872,7 +872,7 @@ const submitPage: SubmitPage = {
     await Promise.all([
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage4}")`,
+          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage2}")`,
         ),
         2,
       ),
@@ -898,7 +898,7 @@ const submitPage: SubmitPage = {
     await Promise.all([
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage6}")`,
+          `tbody > tr > td > span.text-16:text-is("${caseObjectsContacts_content.textOnPage3}")`,
         ),
         2,
       ),

@@ -48,7 +48,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
   year: "#date-year",
   startTime: "#hearingTime",
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   remove: "button[aria-label='Remove Additional Hearing date']",
 

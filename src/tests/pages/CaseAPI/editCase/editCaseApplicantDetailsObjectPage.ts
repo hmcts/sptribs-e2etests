@@ -32,9 +32,9 @@ type EditCaseApplicantDetailsObjectPage = {
 
 const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
-  findAddress: ".button-30",
+  findAddress: ".govuk-button:text-is(' Find address ')",
   fullName: "#cicCaseApplicantFullName",
   phoneNumber: "#cicCaseApplicantPhoneNumber",
   day: "#cicCaseApplicantDateOfBirth-day",

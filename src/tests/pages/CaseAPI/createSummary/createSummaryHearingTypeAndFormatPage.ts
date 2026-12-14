@@ -28,7 +28,7 @@ type CreateSummaryHearingTypeAndFormatPage = {
 const createSummaryHearingTypeAndFormatPage: CreateSummaryHearingTypeAndFormatPage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
 
     async checkPageLoads(

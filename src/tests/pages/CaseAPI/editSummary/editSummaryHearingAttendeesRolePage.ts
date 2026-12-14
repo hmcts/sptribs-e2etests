@@ -21,7 +21,7 @@ type EditSummaryHearingAttendeesRolePage = {
 const editSummaryHearingAttendeesRolePage: EditSummaryHearingAttendeesRolePage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
 
     async checkPageLoads(

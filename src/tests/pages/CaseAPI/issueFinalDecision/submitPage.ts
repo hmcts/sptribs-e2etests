@@ -31,7 +31,7 @@ type SubmitPage = {
 };
 
 const submitPage: SubmitPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 

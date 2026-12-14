@@ -29,7 +29,7 @@ type EditCaseObjectsContactsPage = {
 
 const editCaseObjectsContactsPage: EditCaseObjectsContactsPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   subjectSelectBox: "#cicCaseSubjectCIC-SubjectCIC",
   applicantSelectBox: "#cicCaseApplicantCIC-ApplicantCIC",

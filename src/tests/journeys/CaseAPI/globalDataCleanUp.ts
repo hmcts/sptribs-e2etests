@@ -113,7 +113,7 @@ const globalDataCleanUp: GlobalDataCleanUp = {
     }
   },
   async signOut(page): Promise<void> {
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
   },
 

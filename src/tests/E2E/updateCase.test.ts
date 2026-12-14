@@ -40,7 +40,7 @@ test.describe("DSS Update case tests.", () => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForTimeout(5000);
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
@@ -103,7 +103,7 @@ test.describe("DSS Update case tests.", () => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -164,7 +164,7 @@ test.describe("DSS Update case tests.", () => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -225,7 +225,7 @@ test.describe("DSS Update case tests.", () => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForTimeout(5000);
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
@@ -272,7 +272,7 @@ test.describe("DSS Update case tests.", () => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -318,7 +318,7 @@ test.describe("DSS Update case tests.", () => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -367,7 +367,7 @@ test("Check for an existing case to update - aXe test as it proceeds. @accessibi
     subjectName,
     waUsers_content.userRoleAdmin,
   );
-  await page.locator(`a:text-is(" Sign out ")`).click();
+  await page.locator(`button:text-is(" Sign out ")`).click();
   await page.waitForTimeout(5000);
   await page.waitForLoadState("domcontentloaded");
   await updateCaseJourney.updateCase(

@@ -18,7 +18,7 @@ type AddCaseNotePage = {
 
 const addCaseNotePage: AddCaseNotePage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(

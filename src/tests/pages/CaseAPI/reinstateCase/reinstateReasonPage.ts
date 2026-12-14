@@ -32,7 +32,7 @@ type ReinstateReasonPage = {
 };
 
 const reinstateReasonPage: ReinstateReasonPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
 

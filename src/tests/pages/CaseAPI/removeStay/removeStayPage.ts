@@ -32,7 +32,7 @@ type RemoveStayPage = {
 };
 
 const removeStayPage: RemoveStayPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
 

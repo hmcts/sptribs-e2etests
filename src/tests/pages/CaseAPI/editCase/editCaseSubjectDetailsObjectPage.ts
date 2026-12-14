@@ -45,9 +45,9 @@ type EditCaseSubjectDetailsObjectPage = {
 
 const editCaseSubjectDetailsObjectPage: EditCaseSubjectDetailsObjectPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
-  findAddress: ".button-30",
+  findAddress: ".govuk-button:text-is(' Find address ')",
   fullName: "#cicCaseFullName",
   phoneNumber: "#cicCasePhoneNumber",
   day: "#cicCaseDateOfBirth-day",

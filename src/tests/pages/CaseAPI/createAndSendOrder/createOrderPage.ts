@@ -20,7 +20,7 @@ type CreateOrderPage = {
 
 const createOrderPage: CreateOrderPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(

@@ -30,7 +30,7 @@ type EditCaseCategorisationDetailsPage = {
 
 const editCaseCategorisationDetailsPage: EditCaseCategorisationDetailsPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   category: "#cicCaseCaseCategory",
   subCategory: "#cicCaseCaseSubcategory",

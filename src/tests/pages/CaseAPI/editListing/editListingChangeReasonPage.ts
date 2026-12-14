@@ -22,7 +22,7 @@ type EditListingChangeReasonPage = {
 const editListingChangeReasonPage: EditListingChangeReasonPage = {
   reason: "#recordListingChangeReason",
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(

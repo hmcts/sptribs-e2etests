@@ -38,9 +38,9 @@ type EditCaseRepresentativeDetailsObjectPage = {
 const editCaseRepresentativeDetailsObjectPage: EditCaseRepresentativeDetailsObjectPage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
-    findAddress: ".button-30",
+    findAddress: ".govuk-button:text-is(' Find address ')",
     fullName: "#cicCaseRepresentativeFullName",
     orgName: "#cicCaseRepresentativeOrgName",
     phoneNumber: "#cicCaseRepresentativePhoneNumber",

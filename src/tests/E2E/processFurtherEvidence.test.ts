@@ -59,7 +59,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       config.CaseAPIBaseURL,
       caseNumber2600,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -174,7 +174,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       caseNumber2601,
       subjectName,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -438,7 +438,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       taskNames_content.registerNewCaseTask,
       taskNames_content.vetNewCaseDocuments,
     ]);
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForTimeout(5000);
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
@@ -541,7 +541,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       taskNames_content.registerNewCaseTask,
       taskNames_content.vetNewCaseDocuments,
     ]);
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -830,7 +830,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       caseNumber2604,
       subjectName,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -959,7 +959,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       caseNumber2605,
       subjectName,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -1377,7 +1377,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       subjectName,
       true,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -1512,7 +1512,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       subjectName,
       true,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -1965,7 +1965,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       caseNumber2614,
       subjectName,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -2117,7 +2117,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       caseNumber2615,
       subjectName,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -2607,7 +2607,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       subjectName,
       true,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -2722,7 +2722,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       subjectName,
       true,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -3014,7 +3014,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       states_content.caseStayedState,
       true,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,
@@ -3141,7 +3141,7 @@ test.describe("Process further evidence task tests @CaseAPI", (): void => {
       states_content.caseStayedState,
       true,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForLoadState("domcontentloaded");
     await updateCaseJourney.updateCase(
       page,

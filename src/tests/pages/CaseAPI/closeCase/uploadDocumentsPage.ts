@@ -21,7 +21,7 @@ type UploadDocumentsPage = {
 };
 
 const uploadDocumentsPage: UploadDocumentsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary:text-is('Previous')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",

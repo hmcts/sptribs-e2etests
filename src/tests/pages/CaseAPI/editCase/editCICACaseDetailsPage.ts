@@ -18,7 +18,7 @@ type EditCicaCaseDetailsPage = {
 };
 
 const editCicaCaseDetailsPage: EditCicaCaseDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
 

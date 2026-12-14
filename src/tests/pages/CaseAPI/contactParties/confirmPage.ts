@@ -18,7 +18,7 @@ type ConfirmPage = {
 };
 
 const confirmPage: ConfirmPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   async checkPageLoads(
     page: Page,
     caseNumber: string,

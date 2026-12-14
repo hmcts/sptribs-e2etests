@@ -32,7 +32,7 @@ type SelectReasonPage = {
 };
 
 const selectReasonPage: SelectReasonPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 

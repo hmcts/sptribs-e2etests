@@ -37,7 +37,7 @@ test.describe("Linking cases tests @CaseAPI", (): void => {
       true,
       false,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     const caseNumber2: string = await createCase.createCase(
       page,
       "waHearingCentreAdmin",
@@ -107,7 +107,7 @@ test.describe("Linking cases tests @CaseAPI", (): void => {
       subjectName,
       waUsers_content.userRoleAdmin,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     const caseNumber4: string = await createCase.createCase(
       page,
       "waHearingCentreAdmin",
@@ -166,7 +166,7 @@ test.describe("Linking cases tests @CaseAPI", (): void => {
       true,
       false,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     const caseNumber6: string = await createCase.createCase(
       page,
       "waHearingCentreAdmin",
@@ -226,7 +226,7 @@ test("Accessibility test @accessibility", async ({ page }): Promise<void> => {
     true,
     false,
   );
-  await page.locator(`a:text-is(" Sign out ")`).click();
+  await page.locator(`button:text-is(" Sign out ")`).click();
   const caseNumber8: string = await createCase.createCase(
     page,
     "waHearingCentreAdmin",

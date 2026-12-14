@@ -21,7 +21,7 @@ type SelectCaseDocumentsPage = {
 };
 
 const selectDocumentsPage: SelectCaseDocumentsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
   dropdown: "#cicCaseAmendDocumentList",

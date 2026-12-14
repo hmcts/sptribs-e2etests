@@ -21,7 +21,7 @@ type CreateSummaryHearingAttendeesPage = {
 
 const createSummaryHearingAttendeesPage: CreateSummaryHearingAttendeesPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   remove: "button[aria-label='Remove Panel member and Role']",
 

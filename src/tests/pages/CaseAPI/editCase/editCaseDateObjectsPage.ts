@@ -23,7 +23,7 @@ type EditCaseDateObjectsPage = {
 
 const editCaseDateObjectsPage: EditCaseDateObjectsPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   day: "#cicCaseCaseReceivedDate-day",
   month: "#cicCaseCaseReceivedDate-month",

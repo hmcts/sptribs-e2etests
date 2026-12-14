@@ -43,7 +43,7 @@ type EditCaseFurtherDetailsObjectPage = {
 
 const editCaseFurtherDetailsObjectPage: EditCaseFurtherDetailsObjectPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   scheme: "#cicCaseSchemeCic",
   caseRegion: "#cicCaseRegionCIC",

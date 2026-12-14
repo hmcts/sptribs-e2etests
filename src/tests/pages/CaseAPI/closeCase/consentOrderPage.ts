@@ -19,7 +19,7 @@ type ConsentOrderPage = {
 };
 
 const consentOrderPage: ConsentOrderPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 

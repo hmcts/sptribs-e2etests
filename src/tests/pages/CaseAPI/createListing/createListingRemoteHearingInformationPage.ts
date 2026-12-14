@@ -24,7 +24,7 @@ const createListingRemoteHearingInformationPage: CreateListingRemoteHearingInfor
     videoLink: "#videoCallLink",
     conferenceNumber: "#conferenceCallNumber",
     previous: ".button-secondary",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
 
     async checkPageLoads(

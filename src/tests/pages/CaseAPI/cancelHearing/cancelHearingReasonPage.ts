@@ -25,7 +25,7 @@ type CancelHearingReasonPage = {
 
 const cancelHearingReasonPage: CancelHearingReasonPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(

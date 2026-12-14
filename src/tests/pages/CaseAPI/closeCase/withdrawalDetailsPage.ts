@@ -19,7 +19,7 @@ type WithdrawalDetailsPage = {
 };
 
 const withdrawalDetailsPage: WithdrawalDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 

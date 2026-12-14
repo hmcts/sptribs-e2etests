@@ -21,7 +21,7 @@ type StrikeoutDetailsPage = {
 };
 
 const strikeoutDetailsPage: StrikeoutDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 

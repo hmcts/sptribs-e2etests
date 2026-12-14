@@ -19,7 +19,7 @@ type OrderDueDatePage = {
 
 const orderDueDatePage: OrderDueDatePage = {
   previous: `.button-secondary:text-is("Previous")`,
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",
 

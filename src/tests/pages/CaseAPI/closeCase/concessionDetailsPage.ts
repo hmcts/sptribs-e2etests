@@ -19,7 +19,7 @@ type ConcessionDetailsPage = {
 };
 
 const concessionDetailsPage: ConcessionDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 
