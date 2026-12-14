@@ -2808,6 +2808,7 @@ __metadata:
     "@playwright/test": "npm:^1.46.1"
     "@types/node": "npm:^22.20.8"
     axios: "npm:1.22.0"
+    brace-expansion: "npm:^5.1.4"
     dependency-check: "npm:^4.1.0"
     dotenv: "npm:^16.4.7"
     playwright-core: "npm:^1.46.1"
