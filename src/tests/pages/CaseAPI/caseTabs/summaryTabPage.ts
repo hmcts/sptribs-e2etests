@@ -11,6 +11,9 @@ import removeStaySubmit_content from "../../../fixtures/content/CaseAPI/removeSt
 import representativeDetailsContent from "../../../fixtures/content/DSSCreateCase/RepresentativeDetails_content.ts";
 import subjectContactDetailsContent from "../../../fixtures/content/DSSCreateCase/SubjectContactDetails_content.ts";
 import commonHelpers from "../../../helpers/commonHelpers.ts";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 type SummaryTabPage = {
   summaryTab: string;
@@ -45,7 +48,7 @@ type SummaryTabPage = {
 };
 
 const summaryTabPage: SummaryTabPage = {
-  summaryTab: `.mat-tab-label-content:text-is("Summary")`,
+  summaryTab: `.mdc-tab__text-label:text-is("Summary")`,
 
   async checkPageLoads(
     page: Page,
@@ -100,18 +103,19 @@ const summaryTabPage: SummaryTabPage = {
     decisionDate?: Date,
   ): Promise<void> {
     const expectedInTimeValue = decisionDate ? "No" : "Yes";
+    const citizenEmail = process.env.CITIZEN_USERNAME;
     await Promise.all([
       expect(
         page.locator("td[id='case-viewer-field-read--cicCaseFullName']"),
       ).toHaveText(subjectName),
       expect(
-        page.locator("ccd-read-date-field[class='ng-star-inserted']"),
+        page.locator("ccd-read-date-field"),
       ).toHaveText(await commonHelpers.convertDate(true)),
       expect(
-        page.locator("ccd-read-email-field[class='ng-star-inserted']").nth(0),
-      ).toHaveText(subjectContactDetailsContent.emailAddress),
+        page.locator("ccd-read-email-field").nth(0),
+      ).toHaveText(citizenEmail as string),
       expect(
-        page.locator("ccd-read-text-field[class='ng-star-inserted']").nth(1),
+        page.locator("ccd-read-text-field").nth(1),
       ).toHaveText(caseNumber),
       expect(
         page.locator("#case-viewer-field-read--cicCaseIsCaseInTime"),
@@ -120,16 +124,16 @@ const summaryTabPage: SummaryTabPage = {
     if (representationPresent) {
       await Promise.all([
         expect(
-          page.locator("ccd-read-text-field[class='ng-star-inserted']").nth(2),
+          page.locator("ccd-read-text-field").nth(2),
         ).toHaveText(representativeDetailsContent.Organisation),
         expect(
-          page.locator("ccd-read-text-field[class='ng-star-inserted']").nth(3),
+          page.locator("ccd-read-text-field").nth(3),
         ).toHaveText(representativeDetailsContent.fullName),
         expect(
-          page.locator("ccd-read-text-field[class='ng-star-inserted']").nth(4),
+          page.locator("ccd-read-text-field").nth(4),
         ).toHaveText(representativeDetailsContent.contactNumber),
         expect(
-          page.locator("ccd-read-email-field[class='ng-star-inserted']").nth(1),
+          page.locator("ccd-read-email-field").nth(1),
         ).toHaveText(representativeDetailsContent.emailAddress),
       ]);
       if (representationQualified) {
@@ -160,7 +164,7 @@ const summaryTabPage: SummaryTabPage = {
     await Promise.all([
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `th#case-viewer-field-label > div.text-16:has-text("${summaryTab_content.textOnPage10}")`,
+          `th[id^="case-viewer-field-label"] > div.text-16:has-text("${summaryTab_content.textOnPage10}")`,
         ),
         1,
       ),
@@ -184,7 +188,7 @@ const summaryTabPage: SummaryTabPage = {
     if (stayReason === "Other") {
       await expect(
         page.locator(
-          `th#case-viewer-field-label > .text-16:has-text("${summaryTab_content.textOnPage13}")`,
+          `th[id^="case-viewer-field-label"] > .text-16:has-text("${summaryTab_content.textOnPage13}")`,
         ),
       ).toBeVisible();
       await expect(
@@ -197,7 +201,7 @@ const summaryTabPage: SummaryTabPage = {
       await Promise.all([
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `th#case-viewer-field-label > div.text-16:has-text("${summaryTab_content.textOnPage12}")`,
+            `th[id^="case-viewer-field-label"] > div.text-16:has-text("${summaryTab_content.textOnPage12}")`,
           ),
           1,
         ),
@@ -218,21 +222,21 @@ const summaryTabPage: SummaryTabPage = {
     state: string,
   ): Promise<void> {
     await page.waitForSelector(
-      `th#case-viewer-field-label > div.text-16:has-text("${summaryTab_content.textOnPage15}")`,
+      `th[id^="case-viewer-field-label"] > div.text-16:has-text("${summaryTab_content.textOnPage15}")`,
     );
     await expect(page.locator("markdown.markdown > h4")).toContainText(
       summaryTab_content.caseState + state,
     );
     await expect(
       page.locator(
-        `th#case-viewer-field-label > div.text-16:has-text("${summaryTab_content.textOnPage15}")`,
+        `th[id^="case-viewer-field-label"] > div.text-16:has-text("${summaryTab_content.textOnPage15}")`,
       ),
     ).toBeVisible();
 
     if (removeReason === "Other") {
       await expect(
         page.locator(
-          `th#case-viewer-field-label > div.text-16:has-text("${summaryTab_content.textOnPage16}")`,
+          `th[id^="case-viewer-field-label"] > div.text-16:has-text("${summaryTab_content.textOnPage16}")`,
         ),
       ).toBeVisible();
       await expect(

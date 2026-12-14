@@ -6,6 +6,9 @@ import representativeDetailsContent from "../../../fixtures/content/DSSCreateCas
 import subjectContactDetailsContent from "../../../fixtures/content/DSSCreateCase/SubjectContactDetails_content.ts";
 import respondentDetailsContent from "../../../fixtures/content/RespondentDetails_content.ts";
 import commonHelpers from "../../../helpers/commonHelpers.ts";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 type CasePartiesTabPage = {
   casePartiesTab: string;
@@ -26,7 +29,7 @@ type CasePartiesTabPage = {
 };
 
 const casePartiesTabPage: CasePartiesTabPage = {
-  casePartiesTab: `.mat-tab-label-content:text-is("Case Parties")`,
+  casePartiesTab: `.mdc-tab__text-label:text-is("Case Parties")`,
 
   async checkPageLoads(
     page: Page,
@@ -93,13 +96,14 @@ const casePartiesTabPage: CasePartiesTabPage = {
     representationQualified: boolean,
     subjectName: string,
   ): Promise<void> {
+    const citizenEmail = process.env.CITIZEN_USERNAME;
     await Promise.all([
       expect(
         page.locator("td[id='case-viewer-field-read--cicCaseFullName']"),
       ).toHaveText(subjectName),
       expect(
-        page.locator("ccd-read-email-field[class='ng-star-inserted']").nth(0),
-      ).toHaveText(subjectContactDetailsContent.emailAddress),
+        page.locator("ccd-read-email-field").nth(0),
+      ).toHaveText(citizenEmail as string),
       expect(
         page.locator("td[id='case-viewer-field-read--cicCasePhoneNumber']"),
       ).toHaveText(subjectContactDetailsContent.contactNumber),
@@ -108,7 +112,7 @@ const casePartiesTabPage: CasePartiesTabPage = {
       ).toHaveText(await commonHelpers.convertDate(true)),
       expect(
         page
-          .locator("ccd-read-fixed-radio-list-field[class='ng-star-inserted']")
+          .locator("ccd-read-fixed-radio-list-field")
           .first(),
       ).toHaveText(allTabTitlesContent.contactPreference),
       expect(

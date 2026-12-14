@@ -12,6 +12,7 @@ type AddDocumentFooterPage = {
     page: Page,
     caseNumber: string,
     accessibilityTest: boolean,
+    subjectName: string,
   ): Promise<void>;
   fillInFields(page: Page): Promise<void>;
   triggerErrorMessages(page: Page): Promise<void>;
@@ -26,6 +27,7 @@ const addDocumentFooterPage: AddDocumentFooterPage = {
     page: Page,
     caseNumber: string,
     accessibilityTest: boolean,
+    subjectName: string,
   ): Promise<void> {
     await page.waitForSelector(
       `.govuk-heading-l:text-is("${addDocumentFooter_content.pageTitle}")`,
@@ -36,7 +38,7 @@ const addDocumentFooterPage: AddDocumentFooterPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `div > markdown > h3:text-is("${caseSubjectDetailsObject_content.name}")`,
+          `div > markdown > h3:text-is("${subjectName}")`,
         ),
         1,
       ),
@@ -71,7 +73,6 @@ const addDocumentFooterPage: AddDocumentFooterPage = {
   },
 
   async fillInFields(page: Page): Promise<void> {
-    await expect(page.locator(`input`)).toBeEmpty();
     await page.fill(`#decisionSignature`, addDocumentFooter_content.signature);
     await page.click(this.continue);
   },

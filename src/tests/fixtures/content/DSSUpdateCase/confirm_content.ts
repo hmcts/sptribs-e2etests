@@ -1,6 +1,6 @@
 const confirm_content = {
-  pageTitle: "Case Updated:",
-  textOnPage1: "Thank you for updating your case.",
+  pageTitle: "Appeal Updated:",
+  textOnPage1: "Thank you for updating your appeal.",
   textOnPage2:
     "The additional information that you have submitted will be sent to the Tribunal.",
   textOnPage3:
@@ -9,11 +9,11 @@ const confirm_content = {
   feedbackBannerMessage: "We would like to hear your thoughts",
   feedbackBannerText:
     "Complete this short 5-minutes survey to help improve our services for you and others",
-  feedbackBannerLink: "Please leave your your feedback",
+  feedbackBannerLink: "Please leave your feedback (opens in a new tab)",
   button: "Close and exit",
 
-  pageTitleCy: "Achos wedi’i ddiweddaru",
-  textOnPageCy1: "Diolch i chi am ddiweddaru eich achos.",
+  pageTitleCy: "Apêl wedi’i diweddaru:",
+  textOnPageCy1: "Diolch i chi am ddiweddaru eich apêl.",
   textOnPageCy2:
     "Fe anfonir yr wybodaeth ychwanegol rydych wedi’i chyflwyno i’r Tribiwnlys.",
   textOnPageCy3:
@@ -22,7 +22,7 @@ const confirm_content = {
   feedbackBannerMessageCy: "Hoffwn gael adborth gennych",
   feedbackBannerTextCy:
     "Cwblhewch yr arolwg byr hwn fydd ond yn cymryd 5 munud o’ch amser i’n helpu ni i wella ein gwasanaethau i chi ac eraill",
-  feedbackBannerLinkCy: "Gadewch eich adborth",
+  feedbackBannerLinkCy: "Gadewch eich adborth (yn agor mewn tab newydd)",
   buttonCy: "Cau a gadael",
 } as const;
 

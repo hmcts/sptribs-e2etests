@@ -17,7 +17,7 @@ type CICADetailsTabPage = {
 };
 
 const cicaDetailsTabPage: CICADetailsTabPage = {
-  CICADetailsTab: `.mat-tab-label-content:text-is("CICA Details")`,
+  CICADetailsTab: `.mdc-tab__text-label:text-is("CICA Details")`,
 
   async checkPageLoads(
     page: Page,
@@ -36,7 +36,7 @@ const cicaDetailsTabPage: CICADetailsTabPage = {
         ];
         return commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `#complex-panel-simple-field-label > span.text-16:text-is("${textOnPage}")`,
+            `tr.complex-panel-simple-field > th > span.text-16:text-is("${textOnPage}")`,
           ),
           1,
         );

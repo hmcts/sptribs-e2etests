@@ -1,11 +1,11 @@
 const uploadDocumentsContent = {
   header: "Update an appeal to the First-tier Tribunal",
-  pageTitle: "Add information to a case",
+  pageTitle: "Add information to an appeal",
   hintText:
-    "Please provide any additional relevant information that you would like to add to this case. Don't include any personal financial information, such as your banking details.",
+    "Please provide any additional relevant information that you would like to add to this appeal. Don't include personal financial information, such as your bank details.",
   subTitle1: "Additional documents",
   textOnPage1:
-    "You may want to submit other documents, files, or evidence that provides the Tribunal with more information about your case.",
+    "You may want to submit other documents, files, or evidence that provides the Tribunal with more information about your appeal.",
   textOnPage2:
     "This will depend on the nature of your appeal, application or claim. Specific examples can be found in your completed tribunal form.",
   textOnPage3: "These may include:",
@@ -14,7 +14,7 @@ const uploadDocumentsContent = {
   textOnPage6: "written statements",
   textOnPage7: "related reports",
   textOnPage8:
-    "For each piece of additional information or evidence you are submitting, please state why it is relevant to your case.",
+    "For each piece of additional information or evidence you are submitting, please state why it is relevant to your appeal.",
   dropdownLink: "File uploads requirements",
   textOnPage9:
     "File formats: MS Word, MS Excel, PDF, JPG, PNG, TXT, RTF, MP4, MP3",
@@ -25,7 +25,7 @@ const uploadDocumentsContent = {
     "You can't upload executable (.exe), zip or other archive files due to virus risks.",
   textOnPage14: "Upload a file",
   textOnPage15:
-    "Please explain why you feel this document is relevant to your case.",
+    "Please explain why you feel this document is relevant to your appeal.",
   textOnPage16:
     'Once you have selected the file click "Upload file" to upload it.',
   button: "Upload file",
@@ -40,12 +40,12 @@ const uploadDocumentsContent = {
     "This service only accepts files in the formats - MS Word, MS Excel, PDF, JPG, PNG, TXT, RTF, MP4, MP3",
 
   headerCy: "Diweddaru apêl i’r Tribiwnlys Haen Gyntaf",
-  pageTitleCy: "Ychwanegu gwybodaeth at achos",
+  pageTitleCy: "Ychwanegu gwybodaeth i apêl",
   hintTextCy:
-    "Darparwch unrhyw wybodaeth berthnasol ychwanegol yr hoffech ei hychwanegu at yr achos hwn. Peidiwch â chynnwys unrhyw wybodaeth ariannol bersonol, megis eich manylion banc.",
+    "Darparwch unrhyw wybodaeth berthnasol ychwanegol yr hoffech ei hychwanegu at yr apêl hon. Peidiwch â chynnwys unrhyw wybodaeth ariannol bersonol, megis eich manylion banc.",
   subTitleCy1: "Dogfennau ychwanegol",
   textOnPageCy1:
-    "Efallai y byddwch eisiau cyflwyno dogfennau, ffeiliau neu dystiolaeth arall sy’n rhoi mwy o wybodaeth i’r Tribiwnlys am eich achos.",
+    "Efallai y byddwch eisiau cyflwyno dogfennau, ffeiliau neu dystiolaeth arall sy’n rhoi mwy o wybodaeth i’r Tribiwnlys am eich apêl.",
   textOnPageCy2:
     "Bydd hyn yn dibynnu ar natur eich apêl, cais neu hawliad. Gellir dod o hyd i enghreifftiau penodol yn y ffurflen tribiwnlys rydych wedi’i llenwi.",
   textOnPageCy3: "Gallai'r rhain gynnwys:",
@@ -54,7 +54,7 @@ const uploadDocumentsContent = {
   textOnPageCy6: "datganiadau ysgrifenedig",
   textOnPageCy7: "adroddiadau cysylltiedig",
   textOnPageCy8:
-    "Ar gyfer pob darn o wybodaeth neu dystiolaeth ychwanegol rydych yn ei chyflwyno, nodwch pam ei bod yn berthnasol i’ch achos.",
+    "Ar gyfer pob darn o wybodaeth neu dystiolaeth ychwanegol rydych yn ei chyflwyno, nodwch pam ei bod yn berthnasol i’ch apêl.",
   dropdownLinkCy: "Gofynion llwytho ffeil",
   textOnPageCy9:
     "Fformatau ffeiliau: MS Word, MS Excel, PDF, JPG, PNG, TXT, RFT, MP4, MP3",
@@ -65,9 +65,9 @@ const uploadDocumentsContent = {
     "Ni allwch lwytho ffeiliau gweithredu (.exe), ffeiliau zip neu ffeiliau archif eraill oherwydd y risg o firws.",
   textOnPageCy14: "Llwythwch ffeil i fyny",
   textOnPageCy15:
-    "Eglurwch pam eich bod yn teimlo bod y ddogfen hon yn berthnasol i’ch achos.",
+    "Eglurwch pam eich bod yn teimlo bod y ddogfen hon yn berthnasol i’ch apêl.",
   textOnPageCy16:
-    "Unwaith y byddwch wedi dewis y ffeil, cliciwch ar ”Upload file” i’w llwytho.",
+    'Unwaith y byddwch wedi dewis y ffeil, cliciwch ar "Llwytho ffeil" i’w llwytho.',
   buttonCy: "Llwytho ffeil",
   continueButtonCy: "Parhau",
   deleteButtonCy: "Dileu",

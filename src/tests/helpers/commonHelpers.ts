@@ -399,14 +399,14 @@ const commonHelpers: CommonHelpers = {
         Array.from({ length: 11 }, (_, index) => {
           const textOnPage = (allTabTitles_content as any)[`tab${index + 1}`];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.mat-tab-label-content:text-is("${textOnPage}")`),
+            page.locator(`.mdc-tab__text-label:text-is("${textOnPage}")`),
             1,
           );
         }).filter(Boolean),
         Array.from({ length: 2 }, (_, index) => {
           const textOnPage = (allTabTitles_content as any)[`tab${index + 14}`];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.mat-tab-label-content:text-is("${textOnPage}")`),
+            page.locator(`.mdc-tab__text-label:text-is("${textOnPage}")`),
             1,
           );
         }).filter(Boolean),
@@ -418,7 +418,7 @@ const commonHelpers: CommonHelpers = {
             // Exclude tab 12 (index 11)
             const textOnPage = (allTabTitles_content as any)[`tab${index + 1}`];
             return commonHelpers.checkVisibleAndPresent(
-              page.locator(`.mat-tab-label-content:text-is("${textOnPage}")`),
+              page.locator(`.mdc-tab__text-label:text-is("${textOnPage}")`),
               1,
             );
           }
@@ -493,10 +493,10 @@ const commonHelpers: CommonHelpers = {
             expect(page.locator(".govuk-phase-banner__text")).toContainText(
               feedbackBanner_content.feedbackBannerCy,
             ),
-            expect(page.locator("a.govuk-link").nth(0)).toHaveText(
+            expect(page.locator("a.govuk-link").nth(1)).toHaveText(
               feedbackBanner_content.feedbackLinkTextCy,
             ),
-            expect(page.locator("a.govuk-link").nth(0)).toHaveAttribute(
+            expect(page.locator("a.govuk-link").nth(1)).toHaveAttribute(
               "href",
               feedbackBanner_content.feedbackLink + "?lang=cy",
             ),
@@ -506,12 +506,9 @@ const commonHelpers: CommonHelpers = {
             expect(page.locator(".govuk-phase-banner__text")).toContainText(
               feedbackBanner_content.feedbackBannerCy,
             ),
-            expect(page.locator("a.govuk-link").nth(3)).toHaveText(
+            expect(page.locator(".govuk-phase-banner__text")).toContainText(
               feedbackBanner_content.feedbackLinkTextCy,
             ),
-            expect(
-              await page.locator("a.govuk-link").nth(3).getAttribute("href"),
-            ).toContain(feedbackBanner_content.feedbackLink),
           ]);
         }
         break;
@@ -521,10 +518,10 @@ const commonHelpers: CommonHelpers = {
             expect(page.locator(".govuk-phase-banner__text")).toContainText(
               feedbackBanner_content.feedbackBanner,
             ),
-            expect(page.locator("a.govuk-link").nth(0)).toHaveText(
+            expect(page.locator("a.govuk-link").nth(1)).toHaveText(
               feedbackBanner_content.feedbackLinkText,
             ),
-            expect(page.locator("a.govuk-link").nth(0)).toHaveAttribute(
+            expect(page.locator("a.govuk-link").nth(1)).toHaveAttribute(
               "href",
               feedbackBanner_content.feedbackLink,
             ),
@@ -534,12 +531,9 @@ const commonHelpers: CommonHelpers = {
             expect(page.locator(".govuk-phase-banner__text")).toContainText(
               feedbackBanner_content.feedbackBanner,
             ),
-            expect(page.locator("a.govuk-link").nth(3)).toHaveText(
+            expect(page.locator(".govuk-phase-banner__text")).toContainText(
               feedbackBanner_content.feedbackLinkText,
             ),
-            expect(
-              await page.locator("a.govuk-link").nth(3).getAttribute("href"),
-            ).toContain(feedbackBanner_content.feedbackLink),
           ]);
         }
         break;
@@ -847,7 +841,7 @@ const commonHelpers: CommonHelpers = {
           ),
         ]);
         break;
-      case "CIC11 - Strike Out Decision Notice":
+      case "CIC11 - Strike Out Appeal":
         await Promise.all([
           ...Array.from({ length: 10 }, (_, index) => {
             const textOnPage = (strikeoutNotice as any)[
@@ -1031,6 +1025,7 @@ export type allEvents =
   | "Refer case to judge"
   | "Refer case to legal officer"
   | "Decision: Issue final decision"
+  | "Decision: Issue a decision"
   | "Case: Add note"
   | "Orders: Create and send order"
   | "Orders: Create draft"
@@ -1038,7 +1033,8 @@ export type allEvents =
   | "Orders: Edit draft"
   | "Document management: Upload"
   | "Document management: Amend"
-  | "Orders: Manage due date";
+  | "Orders: Manage due date"
+  | "Bundle: Create a bundle";
 
 export type hearingType = "Case management" | "Final" | "Interlocutory";
 

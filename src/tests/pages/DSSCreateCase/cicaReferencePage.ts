@@ -45,6 +45,12 @@ const cicaReferencePage: CICAReferencePage = {
           commonHelpers.checkVisibleAndPresent(
             page.locator(
               `.govuk-hint:text-is("${cicaReferenceContent.hintTextCy1}")`,
+            ).nth(0),
+            1,
+          ),
+          commonHelpers.checkVisibleAndPresent(
+            page.locator(
+              `#cicaReferenceNumber-hint:text-is("${cicaReferenceContent.hintTextCy2}")`,
             ),
             1,
           ),

@@ -13,6 +13,7 @@ type FinalDecisionMainPage = {
     caseNumber: string,
     accessibilityTest: boolean,
     template: Template,
+    subjectName: string,
   ): Promise<void>;
   fillInFields(page: Page): Promise<void>;
   triggerErrorMessages(page: Page): Promise<void>;
@@ -28,6 +29,7 @@ const finalDecisionMainPage: FinalDecisionMainPage = {
     caseNumber: string,
     accessibilityTest: boolean,
     template: Template,
+    subjectName: string,
   ): Promise<void> {
     await page.waitForSelector(
       `.govuk-heading-l:text-is("${finalDecisionMain_content.pageTitle}")`,
@@ -38,7 +40,7 @@ const finalDecisionMainPage: FinalDecisionMainPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `markdown > h3:text-is("${caseSubjectDetailsObject_content.name}")`,
+          `markdown > h3:text-is("${subjectName}")`,
         ),
         1,
       ),
@@ -103,7 +105,7 @@ const finalDecisionMainPage: FinalDecisionMainPage = {
           `${finalDecisionMain_content.strikeoutWarn}`,
         );
         break;
-      case "CIC11 - Strike Out Decision Notice":
+      case "CIC11 - Strike Out Appeal":
         textBoxValue = await page.locator(`textarea`).inputValue();
         expect(textBoxValue).toEqual(
           `${finalDecisionMain_content.strikeoutNotice}`,
