@@ -136,7 +136,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
         // ).toHaveText(createListingListingDetailsContent.subTitle2),
         // page.locator(this.remove).isVisible(),
         expect(
-          page.locator("#hearingVenueDate > fieldset > legend > span"),
+          page.locator(".govuk-fieldset__legend"),
         ).toHaveText(createListingListingDetailsContent.subTitle1),
         ...Array.from({ length: 6 }, (_, index) => {
           const textOnPage = (createListingListingDetailsContent as any)[

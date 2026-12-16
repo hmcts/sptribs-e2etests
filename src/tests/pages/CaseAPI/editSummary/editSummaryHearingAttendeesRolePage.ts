@@ -41,7 +41,7 @@ const editSummaryHearingAttendeesRolePage: EditSummaryHearingAttendeesRolePage =
         expect(page.locator("markdown > p").nth(0)).toContainText(
           editSummaryHearingAttendeesRoleContent.caseReference + caseNumber,
         ),
-        expect(page.locator("#roles > fieldset > legend > span")).toHaveText(
+        expect(page.locator(".govuk-fieldset__legend")).toHaveText(
           editSummaryHearingAttendeesRoleContent.textOnPage1,
         ),
         ...Array.from({ length: 17 }, (_, index) => {
