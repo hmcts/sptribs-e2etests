@@ -56,7 +56,10 @@ const reinstateReasonPage: ReinstateReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 8 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        reinstateReason_content.hintText,
+      ),
+      ...Array.from({ length: 7 }, (_, index) => {
         const textOnPage = (reinstateReason_content as any)[
           `textOnPage${index + 1}`
         ];

@@ -40,7 +40,7 @@ const notifyOtherPartiesPage: NotifyOtherPartiesPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${notifyOtherParties_content.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${notifyOtherParties_content.textOnPage2}")`,
         ),
         4,
       ),

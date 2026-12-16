@@ -48,7 +48,10 @@ const sendReminderPage: SendReminderPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         sendReminder_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 3 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+        sendReminder_content.hintText1,
+      ),
+      ...Array.from({ length: 2 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (sendReminder_content as any)[
           `textOnPage${index + 1}`
         ];

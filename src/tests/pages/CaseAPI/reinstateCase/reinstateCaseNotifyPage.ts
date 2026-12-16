@@ -44,7 +44,7 @@ const reinstateCaseNotifyPage: ReinstateCaseNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${reinstateCaseNotifyPage_content.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${reinstateCaseNotifyPage_content.textOnPage2}")`,
         ),
         4,
       ),

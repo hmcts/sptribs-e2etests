@@ -56,7 +56,10 @@ const removeStayPage: RemoveStayPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingNotifyPageContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 9 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        removeStay_content.hintText,
+      ),
+      ...Array.from({ length: 8 }, (_, index: number) => {
         const textOnPage = (removeStay_content as any)[
           `textOnPage${index + 1}`
         ];
@@ -80,7 +83,7 @@ const removeStayPage: RemoveStayPage = {
     if (removeReason === "Other") {
       await commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${removeStay_content.textOnPage10}")`,
+          `.govuk-label:text-is("${removeStay_content.textOnPage9}")`,
         ),
         1,
       );

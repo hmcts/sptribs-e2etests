@@ -46,7 +46,7 @@ const postponeHearingNotifyPage: PostponeHearingNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${postponeHearingNotifyPageContent.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${postponeHearingNotifyPageContent.textOnPage2}")`,
         ),
         3,
       ),

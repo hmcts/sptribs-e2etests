@@ -44,7 +44,10 @@ const noticeOptionPage: NoticeOptionPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         noticeOption_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 3 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        noticeOption_content.hintText,
+      ),
+      ...Array.from({ length: 2 }, (_, index) => {
         const textOnPage = (noticeOption_content as any)[
           `textOnPage${index + 1}`
         ];
@@ -54,7 +57,7 @@ const noticeOptionPage: NoticeOptionPage = {
         );
       }),
       commonHelpers.checkVisibleAndPresent(
-        page.locator(`p:text-is("${noticeOption_content.textOnPage4}")`),
+        page.locator(`p:text-is("${noticeOption_content.textOnPage3}")`),
         1,
       ),
       commonHelpers.checkForButtons(

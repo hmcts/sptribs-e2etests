@@ -48,7 +48,10 @@ const orderDueDatesPage: OrderDueDatesPage = {
         page.locator(`h3:text-is("${orderDueDates_content.subTitle2}")`),
         1,
       ),
-      ...Array.from({ length: 7 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        orderDueDates_content.hintText,
+      ),
+      ...Array.from({ length: 6 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (orderDueDates_content as any)[
           `textOnPage${index + 1}`
         ];

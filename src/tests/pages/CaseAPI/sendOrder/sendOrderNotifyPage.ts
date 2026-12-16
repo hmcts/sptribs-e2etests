@@ -36,7 +36,7 @@ const closeCaseNotifyPage: CloseCaseNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${sendOrderNotifyPage_content.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${sendOrderNotifyPage_content.textOnPage2}")`,
         ),
         4,
       ),

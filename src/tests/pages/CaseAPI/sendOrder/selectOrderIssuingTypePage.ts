@@ -44,7 +44,10 @@ const selectOrderIssuingTypePage: SelectOrderIssuingTypePage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         selectOrderIssuingType_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 3 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        selectOrderIssuingType_content.hintText,
+      ),
+      ...Array.from({ length: 2 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (
           selectOrderIssuingType_content as any
         )[`textOnPage${index + 1}`];

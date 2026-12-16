@@ -52,7 +52,13 @@ const hearingOptionsHearingDetails: HearingOptionsHearingDetailsPage = {
       expect(page.locator("markdown > p")).toContainText(
         addCaseNotes_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 11 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+        hearingOptionsHearingDetailsContent.hintText1,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+        hearingOptionsHearingDetailsContent.hintText2,
+      ),
+      ...Array.from({ length: 9 }, (_, index) => {
         const textOnPage = (hearingOptionsHearingDetailsContent as any)[
           `textOnPage${index + 1}`
         ];

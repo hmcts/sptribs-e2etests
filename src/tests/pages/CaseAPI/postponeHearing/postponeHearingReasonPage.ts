@@ -45,7 +45,10 @@ const postponeHearingReasonPage: PostponeHearingReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         postponeHearingReasonContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 21 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        postponeHearingReasonContent.hintText,
+      ),
+      ...Array.from({ length: 20 }, (_, index) => {
         const textOnPage = (postponeHearingReasonContent as any)[
           `textOnPage${index + 1}`
         ];

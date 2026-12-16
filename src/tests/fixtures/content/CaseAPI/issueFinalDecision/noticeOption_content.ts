@@ -2,10 +2,10 @@ const noticeOption_content = {
   pageHint: "Decision: Issue final decision",
   pageTitle: "Create a final decision notice",
   caseReference: "Case number: ",
-  textOnPage1: "How would you like to create the decision notice?",
-  textOnPage2: "Upload from your computer",
-  textOnPage3: "Create from a template",
-  textOnPage4:
+  hintText: "How would you like to create the decision notice?",
+  textOnPage1: "Upload from your computer",
+  textOnPage2: "Create from a template",
+  textOnPage3:
     "The decision annex is automatically included via the notification – you do not need to attach it.",
 
   errorBanner: "There is a problem",

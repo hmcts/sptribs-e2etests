@@ -41,7 +41,7 @@ const issueDecisionNotifyPage: IssueDecisionNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${issueDecisionNotifyPage_content.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${issueDecisionNotifyPage_content.textOnPage2}")`,
         ),
         4,
       ),

@@ -62,8 +62,10 @@ const editDueDatePage: EditDueDatePage = {
         editDueDate_content.caseReference + caseNumber,
       ),
       expect(page.locator(this.addNew)).toBeVisible(),
-
-      ...Array.from({ length: 7 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+        editDueDate_content.hintText,
+      ),
+      ...Array.from({ length: 6 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (editDueDate_content as any)[
           `textOnPage${index + 1}`
         ];
