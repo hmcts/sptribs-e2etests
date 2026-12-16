@@ -45,7 +45,10 @@ const cancelHearingReasonPage: CancelHearingReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         cancelHearingReasonContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 9 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        cancelHearingReasonContent.hintText,
+      ),
+      ...Array.from({ length: 8 }, (_, index) => {
         const textOnPage = (cancelHearingReasonContent as any)[
           `textOnPage${index + 1}`
         ];

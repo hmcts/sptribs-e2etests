@@ -58,7 +58,7 @@ const selectReasonPage: SelectReasonPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${selectReason_content.textOnPage1}")`,
+          `.govuk-fieldset__legend:text-is("${selectReason_content.textOnPage1}")`,
         ),
         1,
       ),

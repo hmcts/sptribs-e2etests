@@ -99,7 +99,16 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
       expect(page.locator("markdown > h4")).toHaveText(
         createListingListingDetailsContent.subTitle1,
       ),
-      ...Array.from({ length: 14 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+        createListingListingDetailsContent.hintText1,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(2)).toHaveText(
+        createListingListingDetailsContent.hintText2,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(3)).toHaveText(
+        createListingListingDetailsContent.hintText3,
+      ),
+      ...Array.from({ length: 11 }, (_, index) => {
         const textOnPage = (createListingListingDetailsContent as any)[
           `textOnPage${index + 4}`
         ];
@@ -129,9 +138,9 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
         expect(
           page.locator("#hearingVenueDate > fieldset > legend > span"),
         ).toHaveText(createListingListingDetailsContent.subTitle1),
-        ...Array.from({ length: 7 }, (_, index) => {
+        ...Array.from({ length: 6 }, (_, index) => {
           const textOnPage = (createListingListingDetailsContent as any)[
-            `textOnPage${index + 7}`
+            `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(`.govuk-label:text-is("${textOnPage}")`),
@@ -140,7 +149,7 @@ const createListingListingDetailsPage: CreateListingListingDetailsPage = {
         }),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.govuk-label:text-is("${createListingListingDetailsContent.textOnPage18}")`,
+            `.govuk-label:text-is("${createListingListingDetailsContent.textOnPage15}")`,
           ),
           1,
         ),

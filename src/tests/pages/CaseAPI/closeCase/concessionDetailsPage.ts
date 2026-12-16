@@ -43,7 +43,10 @@ const concessionDetailsPage: ConcessionDetailsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 4 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        concessionDetails_content.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index: number) => {
         const textOnPage = (concessionDetails_content as any)[
           `textOnPage${index + 1}`
         ];

@@ -83,18 +83,21 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
       expect(page.locator("markdown > h4")).toHaveText(
         createSummaryListingDetailsContent.subTitle1,
       ),
-      ...Array.from({ length: 2 }, (_, index) => {
+      expect(page.locator(".govuk-label").nth(3)).toHaveText(
+        createSummaryListingDetailsContent.textOnPage4,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+        createSummaryListingDetailsContent.textOnPage5,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(2)).toHaveText(
+        createSummaryListingDetailsContent.hintText1,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(3)).toHaveText(
+        createSummaryListingDetailsContent.hintText2,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (createSummaryListingDetailsContent as any)[
-          `textOnPage${index + 4}`
-        ];
-        return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.govuk-label:text-is("${textOnPage}")`),
-          1,
-        );
-      }),
-      ...Array.from({ length: 4 }, (_, index) => {
-        const textOnPage = (createSummaryListingDetailsContent as any)[
-          `textOnPage${index + 13}`
+          `textOnPage${index + 12}`
         ];
         return commonHelpers.checkVisibleAndPresent(
           page.locator(`.govuk-label:text-is("${textOnPage}")`),
@@ -116,7 +119,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
 
     if (!hearingAcrossMultipleDays) {
       await Promise.all([
-        ...Array.from({ length: 7 }, (_, index) => {
+        ...Array.from({ length: 6 }, (_, index) => {
           const textOnPage = (createSummaryListingDetailsContent as any)[
             `textOnPage${index + 6}`
           ];
@@ -131,7 +134,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
         expect(page.locator(".heading-h2").nth(0)).toHaveText(
           createSummaryListingDetailsContent.subTitle2,
         ),
-        ...Array.from({ length: 7 }, (_, index) => {
+        ...Array.from({ length: 6 }, (_, index) => {
           const textOnPage = (createSummaryListingDetailsContent as any)[
             `textOnPage${index + 6}`
           ];

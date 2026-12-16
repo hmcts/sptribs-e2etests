@@ -46,7 +46,10 @@ const editCaseDateObjectsPage: EditCaseDateObjectsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editCaseDateObjectsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 4 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toHaveText(
+        editCaseDateObjectsContent.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (editCaseDateObjectsContent as any)[
           `textOnPage${index + 1}`
         ];

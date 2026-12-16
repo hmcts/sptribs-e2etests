@@ -40,7 +40,7 @@ const cancelHearingNotifyPage: CancelHearingNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${cancelHearingNotifyPageContent.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${cancelHearingNotifyPageContent.textOnPage2}")`,
         ),
         4,
       ),

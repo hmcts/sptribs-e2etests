@@ -41,7 +41,10 @@ const rule27Page: Rule27Page = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 4 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        rule27_content.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index: number) => {
         const textOnPage = (rule27_content as any)[`textOnPage${index + 1}`];
         return commonHelpers.checkVisibleAndPresent(
           page.locator(`.govuk-label:text-is("${textOnPage}")`),

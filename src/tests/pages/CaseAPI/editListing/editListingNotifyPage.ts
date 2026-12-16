@@ -40,7 +40,7 @@ const editListingNotifyPage: EditListingNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.govuk-label:text-is("${editListingNotifyPageContent.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${editListingNotifyPageContent.textOnPage2}")`,
         ),
         4,
       ),

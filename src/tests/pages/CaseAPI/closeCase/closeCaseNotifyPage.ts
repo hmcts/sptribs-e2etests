@@ -52,7 +52,7 @@ const closeCaseNotifyPage: CloseCaseNotifyPage = {
       await Promise.all([
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.govuk-label:text-is("${closeCaseNotifyPage_content.textOnPage2}")`,
+            `.govuk-fieldset__legend:text-is("${closeCaseNotifyPage_content.textOnPage2}")`,
           ),
           4,
         ),

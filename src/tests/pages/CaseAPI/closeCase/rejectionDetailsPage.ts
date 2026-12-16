@@ -54,6 +54,9 @@ const rejectionDetailsPage: RejectionDetailsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        rejectionDetails_content.hintText,
+      ),
       ...Array.from({ length: 5 }, (_, index: number) => {
         const textOnPage = (rejectionDetails_content as any)[
           `textOnPage${index + 1}`

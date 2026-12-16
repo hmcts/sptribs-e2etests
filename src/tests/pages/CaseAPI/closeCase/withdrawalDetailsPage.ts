@@ -43,7 +43,10 @@ const withdrawalDetailsPage: WithdrawalDetailsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 5 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        withdrawalDetails_content.hintText,
+      ),
+      ...Array.from({ length: 4 }, (_, index: number) => {
         const textOnPage = (withdrawalDetails_content as any)[
           `textOnPage${index + 1}`
         ];

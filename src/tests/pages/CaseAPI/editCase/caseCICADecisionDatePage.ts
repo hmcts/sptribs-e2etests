@@ -27,7 +27,10 @@ const caseCICADecisionDatePage: CaseCICADecisionDatePage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseCICADecisionDate_content.pageHint,
       ),
-      ...Array.from({ length: 4 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toHaveText(
+        caseCICADecisionDate_content.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (caseCICADecisionDate_content as any)[
           `textOnPage${index + 1}`
         ];

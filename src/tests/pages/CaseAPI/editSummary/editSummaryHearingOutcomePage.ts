@@ -53,7 +53,10 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editSummaryHearingOutcomeContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 5 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+        editSummaryHearingOutcomeContent.hintText,
+      ),
+      ...Array.from({ length: 4 }, (_, index) => {
         const textOnPage = (editSummaryHearingOutcomeContent as any)[
           `textOnPage${index + 1}`
         ];
@@ -81,14 +84,10 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
         })
         .click();
       await Promise.all([
-        expect(
-          page.locator(
-            "#adjournmentReasons > fieldset > legend > label > span",
-          ),
-        ).toHaveText(editSummaryHearingOutcomeContent.textOnPage6),
+        expect(page.locator(".govuk-fieldset__legend",),).toHaveText(editSummaryHearingOutcomeContent.textOnPage5),
         ...Array.from({ length: 26 }, (_, index) => {
           const textOnPage = (editSummaryHearingOutcomeContent as any)[
-            `textOnPage${index + 7}`
+            `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
@@ -101,7 +100,7 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
           page.locator(
             "#caseEditForm > div > ccd-field-write > div > ccd-write-text-area-field > div > label > span",
           ),
-        ).toHaveText(editSummaryHearingOutcomeContent.textOnPage34),
+        ).toHaveText(editSummaryHearingOutcomeContent.textOnPage33),
       ]);
     }
 

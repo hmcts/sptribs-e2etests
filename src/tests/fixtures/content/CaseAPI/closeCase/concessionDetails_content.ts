@@ -1,10 +1,10 @@
 const concessionDetails_content = {
   pageHint: "Case: Close case",
   pageTitle: "Concession details",
-  textOnPage1: "When was the case conceded?",
-  textOnPage2: "Day",
-  textOnPage3: "Month",
-  textOnPage4: "Year",
+  hintText: "When was the case conceded?",
+  textOnPage1: "Day",
+  textOnPage2: "Month",
+  textOnPage3: "Year",
 
   day: "1",
   month: "1",

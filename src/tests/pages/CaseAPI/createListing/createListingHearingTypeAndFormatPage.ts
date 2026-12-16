@@ -48,7 +48,13 @@ const createListingHearingTypeAndFormatPage: CreateListingHearingTypeAndFormatPa
         expect(page.locator("markdown > p").nth(0)).toContainText(
           createListingHearingTypeAndFormatContent.caseReference + caseNumber,
         ),
-        ...Array.from({ length: 10 }, (_, index) => {
+        expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+          createListingHearingTypeAndFormatContent.typeHint,
+        ),
+        expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+          createListingHearingTypeAndFormatContent.formatHint,
+        ),
+        ...Array.from({ length: 8 }, (_, index) => {
           const textOnPage = (createListingHearingTypeAndFormatContent as any)[
             `textOnPage${index + 1}`
           ];

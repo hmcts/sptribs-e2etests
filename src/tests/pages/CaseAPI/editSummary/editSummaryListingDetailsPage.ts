@@ -79,27 +79,18 @@ const editSummaryListingDetailsPage: EditSummaryListingDetailsPage = {
       expect(page.locator("markdown > h4")).toHaveText(
         editSummaryListingDetailsContent.subTitle1,
       ),
-      ...Array.from({ length: 2 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+        editSummaryListingDetailsContent.hintText1,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(2)).toHaveText(
+        editSummaryListingDetailsContent.hintText2,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(3)).toHaveText(
+        editSummaryListingDetailsContent.hintText3,
+      ),
+      ...Array.from({ length: 10 }, (_, index) => {
         const textOnPage = (editSummaryListingDetailsContent as any)[
           `textOnPage${index + 4}`
-        ];
-        return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.govuk-label:text-is("${textOnPage}")`),
-          1,
-        );
-      }),
-      ...Array.from({ length: 4 }, (_, index) => {
-        const textOnPage = (editSummaryListingDetailsContent as any)[
-          `textOnPage${index + 13}`
-        ];
-        return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.govuk-label:text-is("${textOnPage}")`),
-          1,
-        );
-      }),
-      ...Array.from({ length: 7 }, (_, index) => {
-        const textOnPage = (editSummaryListingDetailsContent as any)[
-          `textOnPage${index + 6}`
         ];
         return commonHelpers.checkVisibleAndPresent(
           page.locator(`.govuk-label:text-is("${textOnPage}")`),

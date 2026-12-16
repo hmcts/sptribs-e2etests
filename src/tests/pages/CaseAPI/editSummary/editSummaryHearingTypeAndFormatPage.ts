@@ -47,7 +47,13 @@ const editSummaryHearingTypeAndFormatPage: EditSummaryHearingTypeAndFormatPage =
         expect(page.locator("markdown > p").nth(0)).toContainText(
           editSummaryHearingTypeAndFormatContent.caseReference + caseNumber,
         ),
-        ...Array.from({ length: 10 }, (_, index) => {
+        expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+          editSummaryHearingTypeAndFormatContent.typeHint,
+        ),
+        expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+          editSummaryHearingTypeAndFormatContent.formatHint,
+        ),
+        ...Array.from({ length: 8 }, (_, index) => {
           const textOnPage = (editSummaryHearingTypeAndFormatContent as any)[
             `textOnPage${index + 1}`
           ];
