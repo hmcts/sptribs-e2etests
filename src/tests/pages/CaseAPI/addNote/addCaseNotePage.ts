@@ -64,7 +64,7 @@ const addCaseNotePage: AddCaseNotePage = {
   },
 
   async fillInFields(page: Page): Promise<void> {
-    await page.fill(`.form-control`, `${addCaseNotes_content.textContent}`);
+    await page.fill(`.govuk-radios__input`, `${addCaseNotes_content.textContent}`);
     await page.click(this.continue);
     await page.waitForSelector(`h2:text-is("History")`);
     await page.waitForSelector(`.mdc-tab__text-label:text-is("Tasks")`);

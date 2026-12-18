@@ -71,10 +71,10 @@ const noticeOptionPage: NoticeOptionPage = {
   async fillInFields(page: Page, noticeType: NoticeType): Promise<void> {
     switch (noticeType) {
       case "Create":
-        await page.locator(".form-control").nth(1).click();
+        await page.locator(".govuk-radios__input").nth(1).click();
         break;
       default: // Manual upload
-        await page.locator(".form-control").nth(0).click();
+        await page.locator(".govuk-radios__input").nth(0).click();
     }
     await page.click(this.continue);
   },

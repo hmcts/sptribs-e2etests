@@ -44,7 +44,7 @@ const selectAdditionalDocuments: SelectAdditionalDocumentsPage = {
   },
 
   async continueOn(page: Page): Promise<void> {
-    await page.locator(".form-control").click();
+    await page.locator(".govuk-radios__input").click();
     await page.getByRole("button", { name: "Continue" }).click();
   },
 

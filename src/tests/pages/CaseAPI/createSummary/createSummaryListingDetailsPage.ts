@@ -83,8 +83,9 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
       expect(page.locator("markdown > h4")).toHaveText(
         createSummaryListingDetailsContent.subTitle1,
       ),
-      expect(page.locator(".govuk-label").nth(2)).toHaveText(
-        createSummaryListingDetailsContent.textOnPage4,
+      commonHelpers.checkVisibleAndPresent(
+          page.locator(`.govuk-label:text-is("${createSummaryListingDetailsContent.textOnPage4}")`),
+          1,
       ),
       expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
         createSummaryListingDetailsContent.textOnPage5,

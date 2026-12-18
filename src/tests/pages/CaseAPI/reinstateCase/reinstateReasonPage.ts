@@ -90,7 +90,7 @@ const reinstateReasonPage: ReinstateReasonPage = {
       reinstateReason ===
       "Request to set aside a tribunal decision following an oral hearing"
     ) {
-      await page.locator(`.form-control`).nth(5).click();
+      await page.locator(`.govuk-radios__input`).nth(5).click();
     } else {
       await page.click(`#cicCaseReinstateReason-${reinstateReason}`);
     }
