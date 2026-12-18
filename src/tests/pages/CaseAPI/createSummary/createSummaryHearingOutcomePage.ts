@@ -82,11 +82,14 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
-              `#adjournmentReasons > fieldset > div > label:text-is("${textOnPage}")`,
+              `#adjournmentReasons label:text-is("${textOnPage}")`,
             ),
             1,
           );
         }),
+        expect(page.locator('label[for="otherDetailsOfAdjournment"]')).toHaveText(
+          createSummaryHearingOutcomeContent.textOnPage33,
+        ),
       ]);
     }
 
