@@ -88,7 +88,7 @@ test.describe("Citizen dashboard tests. @CaseAPI", () => {
       caseNumber732,
       subjectName,
     );
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForTimeout(5000);
     await page.waitForLoadState("domcontentloaded");
     await viewDashboard.viewDashboard(
@@ -171,7 +171,7 @@ test("Citizen views dashboard with a document, bundle and order: Accessibility t
     caseNumber733,
     subjectName,
   );
-  await page.locator(`a:text-is(" Sign out ")`).click();
+  await page.locator(`button:text-is(" Sign out ")`).click();
   await page.waitForTimeout(5000);
   await page.waitForLoadState("domcontentloaded");
   await viewDashboard.viewDashboard(

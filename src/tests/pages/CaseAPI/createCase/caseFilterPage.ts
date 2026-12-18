@@ -13,7 +13,7 @@ type CaseFilterPage = {
 };
 
 const caseFilterPage: CaseFilterPage = {
-  submit: ".button",
+  submit: ".govuk-button:text-is('Start')",
   jurisdiction: "#cc-jurisdiction",
   caseType: "#cc-case-type",
   event: "#cc-event",
@@ -28,7 +28,7 @@ const caseFilterPage: CaseFilterPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

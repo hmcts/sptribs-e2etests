@@ -20,7 +20,7 @@ type EditDraftAddDocumentFooterPage = {
 
 const editDraftAddDocumentFooterPage: EditDraftAddDocumentFooterPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -54,7 +54,7 @@ const editDraftAddDocumentFooterPage: EditDraftAddDocumentFooterPage = {
       }),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${editDraftAddDocumentFooterContent.textOnPage3}")`,
+          `.govuk-label:text-is("${editDraftAddDocumentFooterContent.textOnPage3}")`,
         ),
         1,
       ),

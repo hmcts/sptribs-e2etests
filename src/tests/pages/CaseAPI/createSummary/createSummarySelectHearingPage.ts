@@ -19,7 +19,7 @@ type CreateSummarySelectHearingPage = {
 
 const createSummarySelectHearingPage: CreateSummarySelectHearingPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -39,7 +39,7 @@ const createSummarySelectHearingPage: CreateSummarySelectHearingPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createSummarySelectHearingContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         createSummarySelectHearingContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

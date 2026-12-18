@@ -35,7 +35,7 @@ type EditDueDatePage = {
 
 const editDueDatePage: EditDueDatePage = {
   previous: `.button-secondary:text-is("Previous")`,
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",
   remove: `.button:text-is("Remove")`,
@@ -62,13 +62,15 @@ const editDueDatePage: EditDueDatePage = {
         editDueDate_content.caseReference + caseNumber,
       ),
       expect(page.locator(this.addNew)).toBeVisible(),
-
-      ...Array.from({ length: 7 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+        editDueDate_content.hintText,
+      ),
+      ...Array.from({ length: 6 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (editDueDate_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -103,7 +105,7 @@ const editDueDatePage: EditDueDatePage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           2,
         );
       }),

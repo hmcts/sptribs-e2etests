@@ -32,9 +32,9 @@ type EditCaseApplicantDetailsObjectPage = {
 
 const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
-  findAddress: ".button-30",
+  findAddress: ".govuk-button:text-is(' Find address ')",
   fullName: "#cicCaseApplicantFullName",
   phoneNumber: "#cicCaseApplicantPhoneNumber",
   day: "#cicCaseApplicantDateOfBirth-day",
@@ -61,12 +61,18 @@ const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editCaseApplicantDetailsObjectContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 9 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toHaveText(
+        editCaseApplicantDetailsObjectContent.dobHint,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+        editCaseApplicantDetailsObjectContent.contactHint,
+      ),
+      ...Array.from({ length: 7 }, (_, index) => {
         const textOnPage = (editCaseApplicantDetailsObjectContent as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -129,8 +135,8 @@ const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
     if (contactPreference === "Email") {
       await page.click(this.selectEmail);
       await page.click(this.selectEmail); // needs to double-click due to EXUI
-      await expect(page.locator(".form-label").nth(17)).toHaveText(
-        editCaseApplicantDetailsObjectContent.textOnPage10,
+      await expect(page.locator(".govuk-label").nth(15)).toHaveText(
+        editCaseApplicantDetailsObjectContent.textOnPage8,
       );
       await page.fill(
         this.emailAddress,
@@ -143,8 +149,8 @@ const editCaseApplicantDetailsObjectPage: EditCaseApplicantDetailsObjectPage = {
         expect(page.locator(".heading-h2")).toHaveText(
           editCaseApplicantDetailsObjectContent.subTitle1,
         ),
-        expect(page.locator(".form-label").nth(9)).toHaveText(
-          editCaseApplicantDetailsObjectContent.textOnPage11,
+        expect(page.locator(".govuk-label").nth(7)).toHaveText(
+          editCaseApplicantDetailsObjectContent.textOnPage9,
         ),
         expect(page.locator(".manual-link")).toHaveText(
           editCaseApplicantDetailsObjectContent.linkOnPage1,

@@ -28,7 +28,7 @@ type UploadCaseDocumentsPage = {
 const uploadCaseDocumentsPage: UploadCaseDocumentsPage = {
   addNew: ".write-collection-add-item__top",
   addNewBottom: ".write-collection-add-item__bottom",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
 

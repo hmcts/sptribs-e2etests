@@ -9,8 +9,8 @@ const orderDueDates_content = {
   textOnPage3: "28 days",
   textOnPage4: "120 days",
   textOnPage5: "Other",
-  textOnPage6: "Completed (Optional)",
-  textOnPage7: "Yes",
+  hintText: "Completed (Optional)",
+  textOnPage6: "Yes",
 
   day: "1",
   month: "1",

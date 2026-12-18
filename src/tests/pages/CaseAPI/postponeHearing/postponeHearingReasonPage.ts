@@ -25,7 +25,7 @@ type PostponeHearingReasonPage = {
 
 const postponeHearingReasonPage: PostponeHearingReasonPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -45,12 +45,15 @@ const postponeHearingReasonPage: PostponeHearingReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         postponeHearingReasonContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 21 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        postponeHearingReasonContent.hintText,
+      ),
+      ...Array.from({ length: 20 }, (_, index) => {
         const textOnPage = (postponeHearingReasonContent as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

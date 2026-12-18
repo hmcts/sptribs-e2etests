@@ -22,7 +22,7 @@ type NoticeOptionPage = {
 
 const noticeOptionPage: NoticeOptionPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -44,17 +44,20 @@ const noticeOptionPage: NoticeOptionPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         noticeOption_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 3 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        noticeOption_content.hintText,
+      ),
+      ...Array.from({ length: 2 }, (_, index) => {
         const textOnPage = (noticeOption_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
       commonHelpers.checkVisibleAndPresent(
-        page.locator(`p:text-is("${noticeOption_content.textOnPage4}")`),
+        page.locator(`p:text-is("${noticeOption_content.textOnPage3}")`),
         1,
       ),
       commonHelpers.checkForButtons(
@@ -72,10 +75,10 @@ const noticeOptionPage: NoticeOptionPage = {
   async fillInFields(page: Page, noticeType: NoticeType): Promise<void> {
     switch (noticeType) {
       case "Create":
-        await page.locator(".form-control").nth(1).click();
+        await page.locator(".govuk-radios__input").nth(1).click();
         break;
       default: // Manual upload
-        await page.locator(".form-control").nth(0).click();
+        await page.locator(".govuk-radios__input").nth(0).click();
     }
     await page.click(this.continue);
   },

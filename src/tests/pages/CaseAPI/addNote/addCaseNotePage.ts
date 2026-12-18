@@ -18,7 +18,7 @@ type AddCaseNotePage = {
 
 const addCaseNotePage: AddCaseNotePage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -40,7 +40,7 @@ const addCaseNotePage: AddCaseNotePage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${addCaseNotes_content.textOnPage1}")`,
+          `.govuk-label:text-is("${addCaseNotes_content.textOnPage1}")`,
         ),
         1,
       ),
@@ -64,7 +64,7 @@ const addCaseNotePage: AddCaseNotePage = {
   },
 
   async fillInFields(page: Page): Promise<void> {
-    await page.fill(`.form-control`, `${addCaseNotes_content.textContent}`);
+    await page.fill(`.govuk-radios__input`, `${addCaseNotes_content.textContent}`);
     await page.click(this.continue);
     await page.waitForSelector(`h2:text-is("History")`);
     await page.waitForSelector(`.mdc-tab__text-label:text-is("Tasks")`);

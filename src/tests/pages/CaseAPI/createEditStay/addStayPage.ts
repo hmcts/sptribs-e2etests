@@ -32,7 +32,7 @@ type AddStayPage = {
 };
 
 const addStayPage: AddStayPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
 
@@ -56,10 +56,16 @@ const addStayPage: AddStayPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingNotifyPageContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 13 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+        addStay_content.pageHint,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+        addStay_content.dateHint,
+      ),
+      ...Array.from({ length: 11 }, (_, index: number) => {
         const textOnPage = (addStay_content as any)[`textOnPage${index + 1}`];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -81,7 +87,7 @@ const addStayPage: AddStayPage = {
     }
     if (stayReason === "Other") {
       await commonHelpers.checkVisibleAndPresent(
-        page.locator(`.form-label:text-is("${addStay_content.textOnPage14}")`),
+        page.locator(`.govuk-label:text-is("${addStay_content.textOnPage12}")`),
         1,
       );
       await page.fill(`#stayFlagType`, addStay_content.otherText);

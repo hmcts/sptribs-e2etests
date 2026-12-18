@@ -238,7 +238,7 @@ const commonHelpers: CommonHelpers = {
 
     switch (party) {
       case "Subject":
-        findAddress = ".button-30";
+        findAddress = ".govuk-button:text-is(' Find address ')";
         postCode = "#cicCaseAddress_cicCaseAddress_postcodeInput";
         selectAddress = "#cicCaseAddress_cicCaseAddress_addressList";
         buildingAndStreet = "#cicCaseAddress__detailAddressLine1";
@@ -250,7 +250,7 @@ const commonHelpers: CommonHelpers = {
         postcodeZipcode = "#cicCaseAddress__detailPostCode";
         break;
       default:
-        findAddress = ".button-30";
+        findAddress = ".govuk-button:text-is(' Find address ')";
         postCode = `#cicCase${party}Address_cicCase${party}Address_postcodeInput`;
         selectAddress = `#cicCase${party}Address_cicCase${party}Address_addressList`;
         buildingAndStreet = `#cicCase${party}Address__detailAddressLine1`;
@@ -321,13 +321,13 @@ const commonHelpers: CommonHelpers = {
           caseDocumentsUploadObject_content.subSubTitle1,
         );
       }
-      await expect(page.locator(".form-label").nth(0)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(0)).toHaveText(
         caseDocumentsUploadObject_content.textOnPage5,
       );
-      await expect(page.locator(".form-label").nth(1)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(1)).toHaveText(
         caseDocumentsUploadObject_content.textOnPage6,
       );
-      await expect(page.locator(".form-label").nth(2)).toHaveText(
+      await expect(page.locator(".govuk-label").nth(2)).toHaveText(
         caseDocumentsUploadObject_content.textOnPage7,
       );
     } else {
@@ -546,7 +546,7 @@ const commonHelpers: CommonHelpers = {
     baseURL: string,
     caseNumber: string,
   ): Promise<void> {
-    await page.locator(`a:text-is(" Sign out ")`).click();
+    await page.locator(`button:text-is(" Sign out ")`).click();
     await page.waitForTimeout(5000);
     await page.waitForLoadState("domcontentloaded");
     await idamLoginHelper.signInUser(page, user, baseURL);

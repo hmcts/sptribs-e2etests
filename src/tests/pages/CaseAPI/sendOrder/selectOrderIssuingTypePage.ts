@@ -21,7 +21,7 @@ type SelectOrderIssuingTypePage = {
 
 const selectOrderIssuingTypePage: SelectOrderIssuingTypePage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -44,12 +44,15 @@ const selectOrderIssuingTypePage: SelectOrderIssuingTypePage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         selectOrderIssuingType_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 3 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        selectOrderIssuingType_content.hintText,
+      ),
+      ...Array.from({ length: 2 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (
           selectOrderIssuingType_content as any
         )[`textOnPage${index + 1}`];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

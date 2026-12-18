@@ -22,7 +22,7 @@ type EditSummaryHearingRecordingUploadPage = {
 const editSummaryHearingRecordingUploadPage: EditSummaryHearingRecordingUploadPage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
     remove: "button[aria-label='Remove Upload file']",
 
@@ -73,11 +73,9 @@ const editSummaryHearingRecordingUploadPage: EditSummaryHearingRecordingUploadPa
         expect(page.locator("markdown > h3").nth(1)).toContainText(
           editSummaryHearingRecordingUploadContent.textOnPage10,
         ),
-        expect(
-          page.locator(
-            "#caseEditForm > div > ccd-field-write > div > ccd-write-text-area-field > div > label > span",
-          ),
-        ).toHaveText(editSummaryHearingRecordingUploadContent.textOnPage11),
+        expect(page.locator('label[for="recDesc"]')).toHaveText(
+          editSummaryHearingRecordingUploadContent.textOnPage11,
+        ),
         commonHelpers.checkForButtons(
           page,
           this.continue,

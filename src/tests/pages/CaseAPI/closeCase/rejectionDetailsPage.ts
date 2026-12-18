@@ -26,7 +26,7 @@ type RejectionDetailsPage = {
 };
 
 const rejectionDetailsPage: RejectionDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 
@@ -54,12 +54,15 @@ const rejectionDetailsPage: RejectionDetailsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        rejectionDetails_content.hintText,
+      ),
       ...Array.from({ length: 5 }, (_, index: number) => {
         const textOnPage = (rejectionDetails_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

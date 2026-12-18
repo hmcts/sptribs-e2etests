@@ -10,7 +10,7 @@ type CicaCaseDetailsPage = {
 };
 
 const cicaCaseDetailsPage: CicaCaseDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
 
   async checkPageLoads(page: Page, accessibilityTest: boolean): Promise<void> {
     await page.waitForSelector(

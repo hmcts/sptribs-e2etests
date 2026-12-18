@@ -28,7 +28,7 @@ type CreateSummaryHearingTypeAndFormatPage = {
 const createSummaryHearingTypeAndFormatPage: CreateSummaryHearingTypeAndFormatPage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
 
     async checkPageLoads(
@@ -48,12 +48,18 @@ const createSummaryHearingTypeAndFormatPage: CreateSummaryHearingTypeAndFormatPa
         expect(page.locator("markdown > p").nth(0)).toContainText(
           createSummaryHearingTypeAndFormatContent.caseReference + caseNumber,
         ),
-        ...Array.from({ length: 10 }, (_, index) => {
+        expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+          createSummaryHearingTypeAndFormatContent.typeHint,
+        ),
+        expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+          createSummaryHearingTypeAndFormatContent.formatHint,
+        ),
+        ...Array.from({ length: 8 }, (_, index) => {
           const textOnPage = (createSummaryHearingTypeAndFormatContent as any)[
             `textOnPage${index + 1}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),

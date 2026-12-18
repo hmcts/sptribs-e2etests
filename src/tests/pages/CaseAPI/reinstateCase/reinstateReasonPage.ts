@@ -32,7 +32,7 @@ type ReinstateReasonPage = {
 };
 
 const reinstateReasonPage: ReinstateReasonPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
 
@@ -56,12 +56,15 @@ const reinstateReasonPage: ReinstateReasonPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 8 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        reinstateReason_content.hintText,
+      ),
+      ...Array.from({ length: 7 }, (_, index) => {
         const textOnPage = (reinstateReason_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -87,7 +90,7 @@ const reinstateReasonPage: ReinstateReasonPage = {
       reinstateReason ===
       "Request to set aside a tribunal decision following an oral hearing"
     ) {
-      await page.locator(`.form-control`).nth(5).click();
+      await page.locator(`.govuk-radios__input`).nth(5).click();
     } else {
       await page.click(`#cicCaseReinstateReason-${reinstateReason}`);
     }

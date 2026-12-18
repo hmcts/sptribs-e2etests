@@ -28,8 +28,8 @@ type CaseRepresentativeDetailsObjectPage = {
 
 const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
   {
-    continue: '[type="submit"]',
-    findAddress: ".button-30",
+    continue: ".govuk-button:text-is('Continue')",
+    findAddress: ".govuk-button:text-is(' Find address ')",
     fullName: "#cicCaseRepresentativeFullName",
     orgName: "#cicCaseRepresentativeOrgName",
     phoneNumber: "#cicCaseRepresentativePhoneNumber",
@@ -54,11 +54,17 @@ const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
         expect(page.locator(".govuk-heading-l")).toHaveText(
           caseRepresentativeDetailsObject_content.pageTitle,
         ),
-        ...Array.from({ length: 10 }, (_, index) => {
+        expect(page.locator(".govuk-fieldset__legend").nth(0)).toHaveText(
+          caseRepresentativeDetailsObject_content.legalHint,
+        ),
+        expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+          caseRepresentativeDetailsObject_content.contactHint,
+        ),
+        ...Array.from({ length: 8 }, (_, index) => {
           const textOnPage = (caseRepresentativeDetailsObject_content as any)[
             `textOnPage${index + 1}`
           ];
-          return expect(page.locator(".form-label").nth(index)).toHaveText(
+          return expect(page.locator(".govuk-label").nth(index)).toHaveText(
             textOnPage,
           );
         }),
@@ -93,8 +99,8 @@ const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
       if (contactPreference === "Email") {
         await page.click(this.selectEmail);
         await page.click(this.selectEmail); // needs to double-click due to EXUI
-        await expect(page.locator(".form-label").nth(10)).toHaveText(
-          caseRepresentativeDetailsObject_content.textOnPage11,
+        await expect(page.locator(".govuk-label").nth(8)).toHaveText(
+          caseRepresentativeDetailsObject_content.textOnPage9,
         );
         await page.fill(
           this.emailAddress,
@@ -107,8 +113,8 @@ const caseRepresentativeDetailsObjectPage: CaseRepresentativeDetailsObjectPage =
           expect(page.locator(".heading-h2")).toHaveText(
             caseRepresentativeDetailsObject_content.subTitle1,
           ),
-          expect(page.locator(".form-label").nth(10)).toHaveText(
-            caseRepresentativeDetailsObject_content.textOnPage11,
+          expect(page.locator(".govuk-label").nth(8)).toHaveText(
+            caseRepresentativeDetailsObject_content.textOnPage9,
           ),
           expect(page.locator(".manual-link")).toHaveText(
             caseRepresentativeDetailsObject_content.linkOnPage1,

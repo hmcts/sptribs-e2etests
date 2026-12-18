@@ -19,7 +19,7 @@ type ConcessionDetailsPage = {
 };
 
 const concessionDetailsPage: ConcessionDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 
@@ -43,12 +43,15 @@ const concessionDetailsPage: ConcessionDetailsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingListingDetailsContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 4 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        concessionDetails_content.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index: number) => {
         const textOnPage = (concessionDetails_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

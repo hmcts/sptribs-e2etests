@@ -18,7 +18,7 @@ type SelectOrderPage = {
 
 const selectOrderPage: SelectOrderPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -28,7 +28,7 @@ const selectOrderPage: SelectOrderPage = {
     subjectName,
   ): Promise<void> {
     await page.waitForSelector(
-      `.form-label:text-is("${selectOrder_content.textOnPage1}")`,
+      `.govuk-label:text-is("${selectOrder_content.textOnPage1}")`,
     );
     await Promise.all([
       expect(page.locator(".govuk-caption-l")).toHaveText(

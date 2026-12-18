@@ -21,7 +21,7 @@ type CreateSummaryHearingRecordingUploadPage = {
 const createSummaryHearingRecordingUploadPage: CreateSummaryHearingRecordingUploadPage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
     remove: "button[aria-label='Remove Upload file']",
 
@@ -74,11 +74,9 @@ const createSummaryHearingRecordingUploadPage: CreateSummaryHearingRecordingUplo
         expect(page.locator("markdown > h3").nth(1)).toContainText(
           createSummaryHearingRecordingUploadContent.textOnPage10,
         ),
-        expect(
-          page.locator(
-            "#caseEditForm > div > ccd-field-write > div > ccd-write-text-area-field > div > label > span",
-          ),
-        ).toHaveText(createSummaryHearingRecordingUploadContent.textOnPage11),
+        expect(page.locator('label[for="recDesc"]')).toHaveText(
+          createSummaryHearingRecordingUploadContent.textOnPage11,
+        ),
         commonHelpers.checkForButtons(
           page,
           this.continue,
@@ -96,7 +94,7 @@ const createSummaryHearingRecordingUploadPage: CreateSummaryHearingRecordingUplo
             createSummaryHearingRecordingUploadContent as any
           )[`textOnPage${index + 7}`];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),

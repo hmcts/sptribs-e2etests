@@ -22,8 +22,8 @@ type CaseApplicantDetailsObjectPage = {
 };
 
 const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
-  continue: '[type="submit"]',
-  findAddress: ".button-30",
+  continue: ".govuk-button:text-is('Continue')",
+  findAddress: ".govuk-button:text-is(' Find address ')",
   fullName: "#cicCaseApplicantFullName",
   phoneNumber: "#cicCaseApplicantPhoneNumber",
   day: "#cicCaseApplicantDateOfBirth-day",
@@ -41,12 +41,18 @@ const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseApplicantDetailsObject_content.pageHint,
       ),
-      ...Array.from({ length: 9 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toHaveText(
+        caseApplicantDetailsObject_content.dobHint,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+        caseApplicantDetailsObject_content.contactHint,
+      ),
+      ...Array.from({ length: 7 }, (_, index) => {
         const textOnPage = (caseApplicantDetailsObject_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -74,8 +80,8 @@ const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
     if (contactPreference === "Email") {
       await page.click(this.selectEmail);
       await page.click(this.selectEmail); // needs to double-click due to EXUI
-      await expect(page.locator(".form-label").nth(17)).toHaveText(
-        caseApplicantDetailsObject_content.textOnPage10,
+      await expect(page.locator(".govuk-label").nth(15)).toHaveText(
+        caseApplicantDetailsObject_content.textOnPage8,
       );
       await page.fill(
         this.emailAddress,
@@ -88,8 +94,8 @@ const caseApplicantDetailsObjectPage: CaseApplicantDetailsObjectPage = {
         expect(page.locator(".heading-h2")).toHaveText(
           caseApplicantDetailsObject_content.subTitle1,
         ),
-        expect(page.locator(".form-label").nth(9)).toHaveText(
-          caseApplicantDetailsObject_content.textOnPage11,
+        expect(page.locator(".govuk-label").nth(7)).toHaveText(
+          caseApplicantDetailsObject_content.textOnPage9,
         ),
         expect(page.locator(".manual-link")).toHaveText(
           caseApplicantDetailsObject_content.linkOnPage1,

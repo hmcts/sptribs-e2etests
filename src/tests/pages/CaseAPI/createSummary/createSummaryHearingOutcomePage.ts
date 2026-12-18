@@ -28,7 +28,7 @@ type CreateSummaryHearingOutcomePage = {
 
 const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -49,12 +49,15 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createSummaryHearingOutcomeContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 5 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+        createSummaryHearingOutcomeContent.hintText,
+      ),
+      ...Array.from({ length: 4 }, (_, index) => {
         const textOnPage = (createSummaryHearingOutcomeContent as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -67,12 +70,7 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
     ]);
     if (!errorMessaging) {
       await page
-        .getByLabel(createSummaryHearingOutcomeContent.textOnPage2, {
-          exact: true,
-        })
-        .click();
-      await page
-        .getByLabel(createSummaryHearingOutcomeContent.textOnPage33, {
+        .getByLabel(createSummaryHearingOutcomeContent.textOnPage1, {
           exact: true,
         })
         .click();
@@ -81,23 +79,23 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
           page.locator(
             "#adjournmentReasons > fieldset > legend",
           ),
-        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage6),
+        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage5),
         ...Array.from({ length: 26 }, (_, index) => {
           const textOnPage = (createSummaryHearingOutcomeContent as any)[
-            `textOnPage${index + 7}`
+            `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
-              `#adjournmentReasons > fieldset > div > label:text-is("${textOnPage}")`,
+              `#adjournmentReasons label:text-is("${textOnPage}")`,
             ),
             1,
           );
         }),
         expect(
           page.locator(
-            'ccd-field-write[field_id="otherDetailsOfAdjournment"] label > span',
+            'label[for="otherDetailsOfAdjournment"]',
           ),
-        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage34),
+        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage33),
       ]);
     }
 

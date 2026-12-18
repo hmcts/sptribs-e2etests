@@ -20,7 +20,7 @@ type AmendCaseDocumentsPage = {
 };
 
 const amendDocumentsPage: AmendCaseDocumentsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
   dropdown: "#cicCaseSelectedDocumentCategory",
@@ -44,13 +44,13 @@ const amendDocumentsPage: AmendCaseDocumentsPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${amendCaseDocuments_content.textOnPage2}")`,
+          `.govuk-label:text-is("${amendCaseDocuments_content.textOnPage2}")`,
         ),
         1,
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${amendCaseDocuments_content.textOnPage3}")`,
+          `.govuk-label:text-is("${amendCaseDocuments_content.textOnPage3}")`,
         ),
         1,
       ),

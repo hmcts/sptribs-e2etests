@@ -21,7 +21,7 @@ type SelectDocumentsPage = {
 };
 
 const selectDocumentsPage: SelectDocumentsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary[disabled]",
   cancel: ".cancel",
   async checkPageLoads(
@@ -51,7 +51,7 @@ const selectDocumentsPage: SelectDocumentsPage = {
           1,
         );
       }),
-      expect(page.locator(".form-label").nth(0)).toHaveText(
+      expect(page.locator(".govuk-label").nth(0)).toHaveText(
         selectDocument_content.textOnPage3,
       ),
       commonHelpers.checkForButtons(

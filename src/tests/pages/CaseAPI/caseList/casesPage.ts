@@ -16,7 +16,7 @@ const casesPage: CasesPage = {
   caseType: "#wb-case-type",
 
   async navigateToCaseListIfNeeded(page: Page): Promise<void> {
-    await page.waitForSelector('a.hmcts-header__link[href="/"]');
+    await page.waitForSelector('.govuk-header__homepage-link');
     const myWorkHeading = page.locator("h3.govuk-heading-xl", {
       hasText: "My work",
     });
@@ -95,7 +95,7 @@ const casesPage: CasesPage = {
   async createCase(page: Page): Promise<void> {
     const buttonText = casesContent.createCaseButton;
     await page.click(
-      `//a[contains(@class, 'hmcts-primary-navigation__link') and contains(text(), '${buttonText}')]`,
+      `//a[contains(@class, 'govuk-service-navigation__link') and contains(text(), '${buttonText}')]`,
     );
   },
 };

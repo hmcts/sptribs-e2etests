@@ -48,7 +48,7 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
   year: "#date-year",
   startTime: "#hearingTime",
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   remove: "button[aria-label='Remove Additional Hearing date']",
 
@@ -77,27 +77,31 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
       expect(page.locator(".case-field__label").nth(2)).toHaveText(
         createSummaryListingDetailsContent.textOnPage1,
       ),
-      expect(page.locator(".form-label").nth(2)).toHaveText(
+      expect(page.locator(".govuk-label").nth(1)).toHaveText(
         createSummaryListingDetailsContent.textOnPage2,
       ),
       expect(page.locator("markdown > h4")).toHaveText(
         createSummaryListingDetailsContent.subTitle1,
       ),
-      ...Array.from({ length: 2 }, (_, index) => {
-        const textOnPage = (createSummaryListingDetailsContent as any)[
-          `textOnPage${index + 4}`
-        ];
-        return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+      commonHelpers.checkVisibleAndPresent(
+          page.locator(`.govuk-label:text-is("${createSummaryListingDetailsContent.textOnPage4}")`),
           1,
-        );
-      }),
-      ...Array.from({ length: 4 }, (_, index) => {
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(
+        createSummaryListingDetailsContent.textOnPage5,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(2)).toHaveText(
+        createSummaryListingDetailsContent.hintText1,
+      ),
+      expect(page.locator(".govuk-fieldset__legend").nth(3)).toHaveText(
+        createSummaryListingDetailsContent.hintText2,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (createSummaryListingDetailsContent as any)[
-          `textOnPage${index + 13}`
+          `textOnPage${index + 12}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -116,12 +120,12 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
 
     if (!hearingAcrossMultipleDays) {
       await Promise.all([
-        ...Array.from({ length: 7 }, (_, index) => {
+        ...Array.from({ length: 6 }, (_, index) => {
           const textOnPage = (createSummaryListingDetailsContent as any)[
             `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),
@@ -131,12 +135,12 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
         expect(page.locator(".heading-h2").nth(0)).toHaveText(
           createSummaryListingDetailsContent.subTitle2,
         ),
-        ...Array.from({ length: 7 }, (_, index) => {
+        ...Array.from({ length: 6 }, (_, index) => {
           const textOnPage = (createSummaryListingDetailsContent as any)[
             `textOnPage${index + 6}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             4,
           );
         }),
@@ -148,13 +152,13 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
         ),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${createSummaryListingDetailsContent.additionalHearingDate}")`,
+            `.govuk-label:text-is("${createSummaryListingDetailsContent.additionalHearingDate}")`,
           ),
           3,
         ),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `.form-label:text-is("${createSummaryListingDetailsContent.additionalHearingDateTime}")`,
+            `.govuk-label:text-is("${createSummaryListingDetailsContent.additionalHearingDateTime}")`,
           ),
           3,
         ),

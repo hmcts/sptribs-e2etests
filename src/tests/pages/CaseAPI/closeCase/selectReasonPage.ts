@@ -32,7 +32,7 @@ type SelectReasonPage = {
 };
 
 const selectReasonPage: SelectReasonPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 
@@ -58,7 +58,7 @@ const selectReasonPage: SelectReasonPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${selectReason_content.textOnPage1}")`,
+          `.govuk-fieldset__legend:text-is("${selectReason_content.textOnPage1}")`,
         ),
         1,
       ),
@@ -67,7 +67,7 @@ const selectReasonPage: SelectReasonPage = {
           `textOnPage${index + 2}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

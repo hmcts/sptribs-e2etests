@@ -21,7 +21,7 @@ type CreateSummaryHearingAttendeesPage = {
 
 const createSummaryHearingAttendeesPage: CreateSummaryHearingAttendeesPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   remove: "button[aria-label='Remove Panel member and Role']",
 
@@ -47,12 +47,18 @@ const createSummaryHearingAttendeesPage: CreateSummaryHearingAttendeesPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createSummaryHearingAttendeesContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 4 }, (_, index) => {
+      commonHelpers.checkVisibleAndPresent(
+        page.locator(
+          `.govuk-fieldset__legend:text-is("${createSummaryHearingAttendeesContent.hintText}")`,
+        ),
+        1,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (createSummaryHearingAttendeesContent as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -73,12 +79,18 @@ const createSummaryHearingAttendeesPage: CreateSummaryHearingAttendeesPage = {
         // expect(
         //   page.locator("#memberList_0_0 > div > div > label > h3"),
         // ).toHaveText(createSummaryHearingAttendeesContent.subTitle1),
-        ...Array.from({ length: 5 }, (_, index) => {
+        commonHelpers.checkVisibleAndPresent(
+          page.locator(
+            `.govuk-fieldset__legend:text-is("${createSummaryHearingAttendeesContent.panelHint}")`,
+          ),
+          1,
+        ),
+        ...Array.from({ length: 4 }, (_, index) => {
           const textOnPage = (createSummaryHearingAttendeesContent as any)[
-            `textOnPage${index + 5}`
+            `textOnPage${index + 4}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),

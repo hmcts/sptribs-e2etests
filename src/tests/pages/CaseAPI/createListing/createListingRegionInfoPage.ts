@@ -26,7 +26,7 @@ type CreateListingRegionInfoPage = {
 const createListingRegionInfoPage: CreateListingRegionInfoPage = {
   region: "#regionList",
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -50,7 +50,7 @@ const createListingRegionInfoPage: CreateListingRegionInfoPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createListingRegionInfoContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         createListingRegionInfoContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

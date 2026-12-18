@@ -19,7 +19,7 @@ type EditListingSelectHearingPage = {
 
 const editListingSelectHearingPage: EditListingSelectHearingPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -39,7 +39,7 @@ const editListingSelectHearingPage: EditListingSelectHearingPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editListingSelectHearingContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         editListingSelectHearingContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

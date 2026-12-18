@@ -21,7 +21,7 @@ type CreateSummaryHearingAttendeesRolePage = {
 const createSummaryHearingAttendeesRolePage: CreateSummaryHearingAttendeesRolePage =
   {
     previous: "button[name='Previous']",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
 
     async checkPageLoads(
@@ -45,7 +45,7 @@ const createSummaryHearingAttendeesRolePage: CreateSummaryHearingAttendeesRolePa
         expect(page.locator("markdown > p").nth(0)).toContainText(
           createSummaryHearingAttendeesRoleContent.caseReference + caseNumber,
         ),
-        expect(page.locator("#roles > fieldset > legend > span")).toHaveText(
+        expect(page.locator(".govuk-fieldset__legend")).toHaveText(
           createSummaryHearingAttendeesRoleContent.textOnPage1,
         ),
         ...Array.from({ length: 17 }, (_, index) => {
@@ -54,7 +54,7 @@ const createSummaryHearingAttendeesRolePage: CreateSummaryHearingAttendeesRolePa
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
-              `#roles > fieldset > div > label.form-label:text-is("${textOnPage}")`,
+              `#roles .govuk-checkboxes__label:text-is("${textOnPage}")`,
             ),
             1,
           );
@@ -74,7 +74,7 @@ const createSummaryHearingAttendeesRolePage: CreateSummaryHearingAttendeesRolePa
       await page.waitForTimeout(1000);
       await commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `#caseEditForm > div > ccd-field-write > div > ccd-write-text-field > div > label > span:text-is("${createSummaryHearingAttendeesRoleContent.textOnPage19}")`,
+          `label[for="others"]:text-is("${createSummaryHearingAttendeesRoleContent.textOnPage19}")`,
         ),
         1,
       );

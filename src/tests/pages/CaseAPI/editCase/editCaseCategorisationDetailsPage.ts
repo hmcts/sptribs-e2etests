@@ -30,7 +30,7 @@ type EditCaseCategorisationDetailsPage = {
 
 const editCaseCategorisationDetailsPage: EditCaseCategorisationDetailsPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   category: "#cicCaseCaseCategory",
   subCategory: "#cicCaseCaseSubcategory",
@@ -57,7 +57,7 @@ const editCaseCategorisationDetailsPage: EditCaseCategorisationDetailsPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

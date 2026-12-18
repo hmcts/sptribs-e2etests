@@ -25,7 +25,7 @@ type SendReminderPage = {
 
 const sendReminderPage: SendReminderPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -35,7 +35,7 @@ const sendReminderPage: SendReminderPage = {
     subjectName: string,
   ): Promise<void> {
     await page.waitForSelector(
-      `.form-label:text-is("${sendReminder_content.textOnPage1}")`,
+      `.govuk-label:text-is("${sendReminder_content.textOnPage1}")`,
     );
     await Promise.all([
       commonHelpers.checkVisibleAndPresent(
@@ -48,12 +48,15 @@ const sendReminderPage: SendReminderPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         sendReminder_content.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 3 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+        sendReminder_content.hintText1,
+      ),
+      ...Array.from({ length: 2 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (sendReminder_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),
@@ -83,7 +86,7 @@ const sendReminderPage: SendReminderPage = {
               `textOnPage${index + 4}`
             ];
             return commonHelpers.checkVisibleAndPresent(
-              page.locator(`.form-label:text-is("${textOnPage}")`),
+              page.locator(`.govuk-label:text-is("${textOnPage}")`),
               1,
             );
           }),

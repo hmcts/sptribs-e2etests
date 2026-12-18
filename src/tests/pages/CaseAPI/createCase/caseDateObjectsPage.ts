@@ -14,7 +14,7 @@ type CaseDateObjectsPage = {
 };
 
 const caseDateObjectsPage: CaseDateObjectsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   day: "#cicCaseCaseReceivedDate-day",
   month: "#cicCaseCaseReceivedDate-month",
   year: "#cicCaseCaseReceivedDate-year",
@@ -27,12 +27,15 @@ const caseDateObjectsPage: CaseDateObjectsPage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseDateObjects_content.pageHint,
       ),
-      ...Array.from({ length: 4 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend")).toHaveText(
+        caseDateObjects_content.hintText,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (caseDateObjects_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

@@ -13,8 +13,8 @@ const editDueDate_content = {
   textOnPage3: "28 days",
   textOnPage4: "120 days",
   textOnPage5: "Other",
-  textOnPage6: "Completed (Optional)",
-  textOnPage7: "Yes",
+  hintText: "Completed (Optional)",
+  textOnPage6: "Yes",
 
   errorBanner: " There is a problem ",
   errorBlank1: " Field is not valid ",

@@ -21,7 +21,7 @@ type UploadDocumentsPage = {
 };
 
 const uploadDocumentsPage: UploadDocumentsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary:text-is('Previous')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",
@@ -70,7 +70,7 @@ const uploadDocumentsPage: UploadDocumentsPage = {
           `textOnPage${index + 4}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

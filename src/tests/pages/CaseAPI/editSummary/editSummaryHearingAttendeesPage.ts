@@ -20,7 +20,7 @@ type EditSummaryHearingAttendeesPage = {
 
 const editSummaryHearingAttendeesPage: EditSummaryHearingAttendeesPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   remove: "button[aria-label='Remove Panel member and Role 4']",
 
@@ -41,12 +41,18 @@ const editSummaryHearingAttendeesPage: EditSummaryHearingAttendeesPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editSummaryHearingAttendeesContent.caseReference + caseNumber,
       ),
-      ...Array.from({ length: 4 }, (_, index) => {
+      commonHelpers.checkVisibleAndPresent(
+        page.locator(
+          `.govuk-fieldset__legend:text-is("${editSummaryHearingAttendeesContent.hintText}")`,
+        ),
+        1,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (editSummaryHearingAttendeesContent as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

@@ -29,7 +29,7 @@ type EditCaseObjectsContactsPage = {
 
 const editCaseObjectsContactsPage: EditCaseObjectsContactsPage = {
   previous: "button[name='Previous']",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   subjectSelectBox: "#cicCaseSubjectCIC-SubjectCIC",
   applicantSelectBox: "#cicCaseApplicantCIC-ApplicantCIC",
@@ -59,7 +59,7 @@ const editCaseObjectsContactsPage: EditCaseObjectsContactsPage = {
         const textOnPage = (editCaseObjectsContactsContent as any)[
           `textOnPage${index + 1}`
         ];
-        return expect(page.locator(".form-label").nth(index)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index)).toHaveText(
           textOnPage,
         );
       }),

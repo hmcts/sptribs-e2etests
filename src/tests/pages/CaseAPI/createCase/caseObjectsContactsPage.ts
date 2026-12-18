@@ -19,7 +19,7 @@ type CaseObjectsContactsPage = {
 };
 
 const caseObjectsContactsPage: CaseObjectsContactsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   subjectSelectBox: "#cicCaseSubjectCIC-SubjectCIC",
   applicantSelectBox: "#cicCaseApplicantCIC-ApplicantCIC",
   representativeSelectBox: "#cicCaseRepresentativeCIC-RepresentativeCIC",
@@ -32,11 +32,14 @@ const caseObjectsContactsPage: CaseObjectsContactsPage = {
       expect(page.locator(".govuk-caption-l")).toHaveText(
         caseObjectsContacts_content.pageHint,
       ),
-      ...Array.from({ length: 6 }, (_, index) => {
+      expect(page.locator(".govuk-fieldset__legend").nth(0)).toHaveText(
+        caseObjectsContacts_content.contactHint,
+      ),
+      ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (caseObjectsContacts_content as any)[
           `textOnPage${index + 1}`
         ];
-        return expect(page.locator(".form-label").nth(index)).toHaveText(
+        return expect(page.locator(".govuk-label").nth(index)).toHaveText(
           textOnPage,
         );
       }),

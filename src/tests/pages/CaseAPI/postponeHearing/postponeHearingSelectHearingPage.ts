@@ -19,7 +19,7 @@ type PostponeHearingSelectHearingPage = {
 
 const postponeHearingSelectHearingPage: PostponeHearingSelectHearingPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -39,7 +39,7 @@ const postponeHearingSelectHearingPage: PostponeHearingSelectHearingPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         postponeHearingSelectHearingContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".form-label")).toHaveText(
+      expect(page.locator(".govuk-label")).toHaveText(
         postponeHearingSelectHearingContent.textOnPage,
       ),
       commonHelpers.checkForButtons(

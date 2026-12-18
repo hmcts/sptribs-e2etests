@@ -15,7 +15,7 @@ type SubmitPage = {
 };
 
 const submitPage: SubmitPage = {
-  saveAndContinue: '[type="submit"]',
+  saveAndContinue: ".govuk-button:text-is('Save and continue')",
   previous: 'button[name="Previous"]',
   cancel: ".cancel",
 

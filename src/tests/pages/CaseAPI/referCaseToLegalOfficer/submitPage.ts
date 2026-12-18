@@ -21,7 +21,7 @@ type SubmitPage = {
 };
 
 const submitPage: SubmitPage = {
-  saveAndContinue: '[type="submit"]',
+  saveAndContinue: ".govuk-button:text-is('Save and continue')",
   previous: ".button-secondary",
   cancel: ".cancel",
 
@@ -51,12 +51,12 @@ const submitPage: SubmitPage = {
         1,
       ),
       commonHelpers.checkVisibleAndPresent(
-        page.locator(`.form-label:text-is("${submitContent.textOnPage3}")`),
+        page.locator(`.govuk-label:text-is("${submitContent.textOnPage3}")`),
         1,
       ),
       expect(page.locator(".form-hint")).toHaveText(submitContent.textOnPage4),
       commonHelpers.checkVisibleAndPresent(
-        page.locator(`.form-label:text-is("${submitContent.textOnPage5}")`),
+        page.locator(`.govuk-label:text-is("${submitContent.textOnPage5}")`),
         1,
       ),
       commonHelpers.checkForButtons(

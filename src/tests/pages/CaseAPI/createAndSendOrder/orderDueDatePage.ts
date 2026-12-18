@@ -19,7 +19,7 @@ type OrderDueDatePage = {
 
 const orderDueDatePage: OrderDueDatePage = {
   previous: `.button-secondary:text-is("Previous")`,
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",
 
@@ -49,12 +49,15 @@ const orderDueDatePage: OrderDueDatePage = {
         page.locator(`h3:text-is("${orderDueDatePage_content.subTitle2}")`),
         1,
       ),
-      ...Array.from({ length: 7 }, (_, index: number) => {
+      expect(page.locator(".govuk-fieldset__legend")).toContainText(
+        orderDueDatePage_content.hintText,
+      ),
+      ...Array.from({ length: 6 }, (_, index: number) => {
         const textOnPage: ArrayConstructor = (orderDueDatePage_content as any)[
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

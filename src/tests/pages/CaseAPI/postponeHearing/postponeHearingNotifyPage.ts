@@ -18,7 +18,7 @@ type PostponeHearingNotifyPage = {
 
 const postponeHearingNotifyPage: PostponeHearingNotifyPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -46,7 +46,7 @@ const postponeHearingNotifyPage: PostponeHearingNotifyPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${postponeHearingNotifyPageContent.textOnPage2}")`,
+          `.govuk-fieldset__legend:text-is("${postponeHearingNotifyPageContent.textOnPage2}")`,
         ),
         3,
       ),
@@ -55,7 +55,7 @@ const postponeHearingNotifyPage: PostponeHearingNotifyPage = {
           `textOnPage${index + 3}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

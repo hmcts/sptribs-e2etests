@@ -20,7 +20,7 @@ type CaseCategorisationDetailsPage = {
 };
 
 const caseCategorisationDetailsPage: CaseCategorisationDetailsPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   category: "#cicCaseCaseCategory",
   subCategory: "#cicCaseCaseSubcategory",
 
@@ -37,7 +37,7 @@ const caseCategorisationDetailsPage: CaseCategorisationDetailsPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

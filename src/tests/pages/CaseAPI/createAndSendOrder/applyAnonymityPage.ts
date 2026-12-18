@@ -19,7 +19,7 @@ type ApplyAnonymityPage = {
 
 const applyAnonymityPage: ApplyAnonymityPage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -47,7 +47,7 @@ const applyAnonymityPage: ApplyAnonymityPage = {
           `textOnPage${index + 1}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`span.form-label:text-is("${textOnPage}")`),
+          page.locator(`span.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

@@ -21,7 +21,7 @@ type UploadOrderPage = {
 
 const uploadOrderPage: UploadOrderPage = {
   previous: `.button-secondary:text-is("Previous")`,
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",
 
@@ -82,7 +82,7 @@ const uploadOrderPage: UploadOrderPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `span.form-label:text-is("${uploadOrder_Content.textOnPage8}")`,
+          `span.govuk-label:text-is("${uploadOrder_Content.textOnPage8}")`,
         ),
         1,
       ),

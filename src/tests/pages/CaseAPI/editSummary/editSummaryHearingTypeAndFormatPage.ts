@@ -27,7 +27,7 @@ type EditSummaryHearingTypeAndFormatPage = {
 const editSummaryHearingTypeAndFormatPage: EditSummaryHearingTypeAndFormatPage =
   {
     previous: ".button-secondary[disabled]",
-    continue: '[type="submit"]',
+    continue: ".govuk-button:text-is('Continue')",
     cancel: ".cancel",
 
     async checkPageLoads(
@@ -47,12 +47,18 @@ const editSummaryHearingTypeAndFormatPage: EditSummaryHearingTypeAndFormatPage =
         expect(page.locator("markdown > p").nth(0)).toContainText(
           editSummaryHearingTypeAndFormatContent.caseReference + caseNumber,
         ),
-        ...Array.from({ length: 10 }, (_, index) => {
+        expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
+          editSummaryHearingTypeAndFormatContent.typeHint,
+        ),
+        expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
+          editSummaryHearingTypeAndFormatContent.formatHint,
+        ),
+        ...Array.from({ length: 8 }, (_, index) => {
           const textOnPage = (editSummaryHearingTypeAndFormatContent as any)[
             `textOnPage${index + 1}`
           ];
           return commonHelpers.checkVisibleAndPresent(
-            page.locator(`.form-label:text-is("${textOnPage}")`),
+            page.locator(`.govuk-label:text-is("${textOnPage}")`),
             1,
           );
         }),

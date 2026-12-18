@@ -2,16 +2,16 @@ const sendReminder_content = {
   pageHint: "Orders: Send order",
   pageTitle: "Upload an order",
   caseReference: "Case number: ",
-  textOnPage1:
+  hintText1:
     "Should a reminder notification be sent? You can only send a reminder for the earliest due date stated on this order",
-  textOnPage2: "Yes",
-  textOnPage3: "No",
-  textOnPage4:
+  textOnPage1: "Yes",
+  textOnPage2: "No",
+  hintText2:
     "How many days before the earliest due date should a reminder be sent?",
-  textOnPage5: "1 day",
-  textOnPage6: "3 days",
-  textOnPage7: "5 days",
-  textOnPage8: "7 days",
+  textOnPage3: "1 day",
+  textOnPage4: "3 days",
+  textOnPage5: "5 days",
+  textOnPage6: "7 days",
 
   errorBanner: "There is a problem",
   errorNoInput:

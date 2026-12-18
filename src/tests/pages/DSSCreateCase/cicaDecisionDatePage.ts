@@ -18,7 +18,7 @@ type CicaDecisionDatePage = {
 };
 
 const cicaDecisionDatePage: CicaDecisionDatePage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   day: "#initialCicaDecisionDate-day",
   month: "#initialCicaDecisionDate-month",
   year: "#initialCicaDecisionDate-year",

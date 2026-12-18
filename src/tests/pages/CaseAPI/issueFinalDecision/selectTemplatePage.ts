@@ -36,7 +36,7 @@ type SelectTemplatePage = {
 
 const selectTemplatePage: SelectTemplatePage = {
   previous: ".button-secondary",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -60,7 +60,7 @@ const selectTemplatePage: SelectTemplatePage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${selectTemplate_content.textOnPage1}")`,
+          `.govuk-label:text-is("${selectTemplate_content.textOnPage1}")`,
         ),
         1,
       ),

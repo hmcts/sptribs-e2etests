@@ -34,7 +34,7 @@ const selectAdditionalDocuments: SelectAdditionalDocumentsPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         selectAdditionalDocuments_content.caseReference + caseNumber,
       ),
-      expect(page.locator("label.form-label")).toContainText(
+      expect(page.locator("label.govuk-label")).toContainText(
         path.basename(config.testPdfFile) + " A - Application Form",
       ),
     ]);
@@ -44,7 +44,7 @@ const selectAdditionalDocuments: SelectAdditionalDocumentsPage = {
   },
 
   async continueOn(page: Page): Promise<void> {
-    await page.locator(".form-control").click();
+    await page.locator(".govuk-radios__input").click();
     await page.getByRole("button", { name: "Continue" }).click();
   },
 

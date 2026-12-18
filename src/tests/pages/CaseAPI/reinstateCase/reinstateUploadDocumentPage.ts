@@ -22,7 +22,7 @@ type ReinstateUploadDocumentPage = {
 };
 
 const reinstateUploadDocumentPage: ReinstateUploadDocumentPage = {
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   previous: ".button-secondary:text-is('Previous')",
   cancel: ".cancel",
   addNew: ".write-collection-add-item__top",
@@ -80,7 +80,7 @@ const reinstateUploadDocumentPage: ReinstateUploadDocumentPage = {
           `textOnPage${index + 8}`
         ];
         return commonHelpers.checkVisibleAndPresent(
-          page.locator(`.form-label:text-is("${textOnPage}")`),
+          page.locator(`.govuk-label:text-is("${textOnPage}")`),
           1,
         );
       }),

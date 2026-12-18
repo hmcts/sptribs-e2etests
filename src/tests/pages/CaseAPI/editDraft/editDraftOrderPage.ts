@@ -19,7 +19,7 @@ type EditDraftOrderPage = {
 
 const editDraftOrderPage: EditDraftOrderPage = {
   previous: ".button-secondary[disabled]",
-  continue: '[type="submit"]',
+  continue: ".govuk-button:text-is('Continue')",
   cancel: ".cancel",
 
   async checkPageLoads(
@@ -45,7 +45,7 @@ const editDraftOrderPage: EditDraftOrderPage = {
       ),
       commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `.form-label:text-is("${editDraftOrderContent.textOnPage2}")`,
+          `.govuk-label:text-is("${editDraftOrderContent.textOnPage2}")`,
         ),
         1,
       ),

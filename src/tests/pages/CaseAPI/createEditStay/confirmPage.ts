@@ -17,7 +17,7 @@ type ConfirmPage = {
 };
 
 const createCaseConfirmPage: ConfirmPage = {
-  closeAndReturn: ".button",
+  closeAndReturn: ".govuk-button:text-is('Close and Return to case details')",
 
   async checkPageLoads(
     page: Page,

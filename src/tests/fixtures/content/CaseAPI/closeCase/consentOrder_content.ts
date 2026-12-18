@@ -1,10 +1,10 @@
 const consentOrder_content = {
   pageHint: "Case: Close case",
   pageTitle: "Consent order details",
-  textOnPage1: "When was the consent order approved?",
-  textOnPage2: "Day",
-  textOnPage3: "Month",
-  textOnPage4: "Year",
+  hintText: "When was the consent order approved?",
+  textOnPage1: "Day",
+  textOnPage2: "Month",
+  textOnPage3: "Year",
 
   day: "1",
   month: "1",

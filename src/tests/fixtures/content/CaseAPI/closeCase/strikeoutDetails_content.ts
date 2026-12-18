@@ -2,10 +2,10 @@ const strikeoutDetails_content = {
   pageHint: "Case: Close case",
   pageTitle: "Strike out details",
   textOnPage1: "Who made the decision to strike out the case? (Optional)",
-  textOnPage2: "Why was the case struck out?",
-  textOnPage3: "Non-compliance with Directions",
-  textOnPage4: "Other",
-  textOnPage5: "Additional details",
+  hintText: "Why was the case struck out?",
+  textOnPage2: "Non-compliance with Directions",
+  textOnPage3: "Other",
+  textOnPage4: "Additional details",
 
   otherText: "Lorem ipsum strike out.",
 
