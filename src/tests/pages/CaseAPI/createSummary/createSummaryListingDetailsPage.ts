@@ -77,13 +77,13 @@ const createSummaryListingDetailsPage: CreateSummaryListingDetailsPage = {
       expect(page.locator(".case-field__label").nth(2)).toHaveText(
         createSummaryListingDetailsContent.textOnPage1,
       ),
-      expect(page.locator(".govuk-label").nth(2)).toHaveText(
+      expect(page.locator(".govuk-label").nth(1)).toHaveText(
         createSummaryListingDetailsContent.textOnPage2,
       ),
       expect(page.locator("markdown > h4")).toHaveText(
         createSummaryListingDetailsContent.subTitle1,
       ),
-      expect(page.locator(".govuk-label").nth(3)).toHaveText(
+      expect(page.locator(".govuk-label").nth(2)).toHaveText(
         createSummaryListingDetailsContent.textOnPage4,
       ),
       expect(page.locator(".govuk-fieldset__legend").nth(1)).toHaveText(

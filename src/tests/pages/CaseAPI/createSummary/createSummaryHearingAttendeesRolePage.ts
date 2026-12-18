@@ -54,7 +54,7 @@ const createSummaryHearingAttendeesRolePage: CreateSummaryHearingAttendeesRolePa
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
-              `#roles > fieldset > div > label.govuk-label:text-is("${textOnPage}")`,
+              `#roles .govuk-checkboxes__label:text-is("${textOnPage}")`,
             ),
             1,
           );
@@ -74,7 +74,7 @@ const createSummaryHearingAttendeesRolePage: CreateSummaryHearingAttendeesRolePa
       await page.waitForTimeout(1000);
       await commonHelpers.checkVisibleAndPresent(
         page.locator(
-          `#caseEditForm > div > ccd-field-write > div > ccd-write-text-field > div > label > span:text-is("${createSummaryHearingAttendeesRoleContent.textOnPage19}")`,
+          `label[for="others"]:text-is("${createSummaryHearingAttendeesRoleContent.textOnPage19}")`,
         ),
         1,
       );

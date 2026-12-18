@@ -74,17 +74,12 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
     ]);
     if (!errorMessaging) {
       await page
-        .getByLabel(editSummaryHearingOutcomeContent.textOnPage2, {
-          exact: true,
-        })
-        .click();
-      await page
-        .getByLabel(editSummaryHearingOutcomeContent.textOnPage33, {
+        .getByLabel(editSummaryHearingOutcomeContent.textOnPage1, {
           exact: true,
         })
         .click();
       await Promise.all([
-        expect(page.locator(".govuk-fieldset__legend",),).toHaveText(editSummaryHearingOutcomeContent.textOnPage5),
+        expect(page.locator(".govuk-fieldset__legend",).nth(1)).toHaveText(editSummaryHearingOutcomeContent.textOnPage5),
         ...Array.from({ length: 26 }, (_, index) => {
           const textOnPage = (editSummaryHearingOutcomeContent as any)[
             `textOnPage${index + 6}`
@@ -96,11 +91,6 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
             1,
           );
         }),
-        expect(
-          page.locator(
-            "#caseEditForm > div > ccd-field-write > div > ccd-write-text-area-field > div > label > span",
-          ),
-        ).toHaveText(editSummaryHearingOutcomeContent.textOnPage33),
       ]);
     }
 

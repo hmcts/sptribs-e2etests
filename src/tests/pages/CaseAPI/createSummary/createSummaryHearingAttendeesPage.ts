@@ -47,8 +47,11 @@ const createSummaryHearingAttendeesPage: CreateSummaryHearingAttendeesPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         createSummaryHearingAttendeesContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
-        createSummaryHearingAttendeesContent.hintText,
+      commonHelpers.checkVisibleAndPresent(
+        page.locator(
+          `.govuk-fieldset__legend:text-is("${createSummaryHearingAttendeesContent.hintText}")`,
+        ),
+        1,
       ),
       ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (createSummaryHearingAttendeesContent as any)[
@@ -76,8 +79,11 @@ const createSummaryHearingAttendeesPage: CreateSummaryHearingAttendeesPage = {
         // expect(
         //   page.locator("#memberList_0_0 > div > div > label > h3"),
         // ).toHaveText(createSummaryHearingAttendeesContent.subTitle1),
-        expect(page.locator(".govuk-fieldset__legend").nth(1)).toContainText(
-          createSummaryHearingAttendeesContent.panelHint,
+        commonHelpers.checkVisibleAndPresent(
+          page.locator(
+            `.govuk-fieldset__legend:text-is("${createSummaryHearingAttendeesContent.panelHint}")`,
+          ),
+          1,
         ),
         ...Array.from({ length: 4 }, (_, index) => {
           const textOnPage = (createSummaryHearingAttendeesContent as any)[

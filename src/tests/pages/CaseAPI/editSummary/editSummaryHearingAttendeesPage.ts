@@ -41,8 +41,11 @@ const editSummaryHearingAttendeesPage: EditSummaryHearingAttendeesPage = {
       expect(page.locator("markdown > p").nth(0)).toContainText(
         editSummaryHearingAttendeesContent.caseReference + caseNumber,
       ),
-      expect(page.locator(".govuk-fieldset__legend").nth(0)).toContainText(
-        editSummaryHearingAttendeesContent.hintText,
+      commonHelpers.checkVisibleAndPresent(
+        page.locator(
+          `.govuk-fieldset__legend:text-is("${editSummaryHearingAttendeesContent.hintText}")`,
+        ),
+        1,
       ),
       ...Array.from({ length: 3 }, (_, index) => {
         const textOnPage = (editSummaryHearingAttendeesContent as any)[

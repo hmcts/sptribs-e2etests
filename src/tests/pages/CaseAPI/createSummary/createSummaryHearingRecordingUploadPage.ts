@@ -74,11 +74,9 @@ const createSummaryHearingRecordingUploadPage: CreateSummaryHearingRecordingUplo
         expect(page.locator("markdown > h3").nth(1)).toContainText(
           createSummaryHearingRecordingUploadContent.textOnPage10,
         ),
-        expect(
-          page.locator(
-            "#caseEditForm > div > ccd-field-write > div > ccd-write-text-area-field > div > label > span",
-          ),
-        ).toHaveText(createSummaryHearingRecordingUploadContent.textOnPage11),
+        expect(page.locator('label[for="recDesc"]')).toHaveText(
+          createSummaryHearingRecordingUploadContent.textOnPage11,
+        ),
         commonHelpers.checkForButtons(
           page,
           this.continue,
@@ -88,7 +86,7 @@ const createSummaryHearingRecordingUploadPage: CreateSummaryHearingRecordingUplo
       ]);
       await page.getByRole("button", { name: "Add new" }).click();
       await Promise.all([
-        expect(page.locator("label > h3")).toHaveText(
+        expect(page.locator(".govuk-fieldset__legend > h3.heading-h3")).toHaveText(
           createSummaryHearingRecordingUploadContent.textOnPage6,
         ),
         ...Array.from({ length: 3 }, (_, index) => {

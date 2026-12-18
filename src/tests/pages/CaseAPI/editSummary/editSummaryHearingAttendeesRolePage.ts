@@ -50,14 +50,14 @@ const editSummaryHearingAttendeesRolePage: EditSummaryHearingAttendeesRolePage =
           ];
           return commonHelpers.checkVisibleAndPresent(
             page.locator(
-              `#roles > fieldset > div > label.govuk-label:text-is("${textOnPage}")`,
+              `#roles .govuk-checkboxes__label:text-is("${textOnPage}")`,
             ),
             1,
           );
         }),
         commonHelpers.checkVisibleAndPresent(
           page.locator(
-            `#caseEditForm > div > ccd-field-write > div > ccd-write-text-field > div > label > span:text-is("${editSummaryHearingAttendeesRoleContent.textOnPage19}")`,
+            `label[for="others"]:text-is("${editSummaryHearingAttendeesRoleContent.textOnPage19}")`,
           ),
           1,
         ),
