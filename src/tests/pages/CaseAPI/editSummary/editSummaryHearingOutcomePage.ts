@@ -79,7 +79,11 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
         })
         .click();
       await Promise.all([
-        expect(page.locator(".govuk-fieldset__legend",).nth(1)).toHaveText(editSummaryHearingOutcomeContent.textOnPage5),
+        expect(
+          page.locator(
+            "#adjournmentReasons > fieldset > legend",
+          ),
+        ).toHaveText(editSummaryHearingOutcomeContent.textOnPage6),
         ...Array.from({ length: 26 }, (_, index) => {
           const textOnPage = (editSummaryHearingOutcomeContent as any)[
             `textOnPage${index + 6}`
@@ -91,9 +95,11 @@ const editSummaryHearingOutcomePage: EditSummaryHearingOutcomePage = {
             1,
           );
         }),
-        expect(page.locator('label[for="otherDetailsOfAdjournment"]')).toHaveText(
-          editSummaryHearingOutcomeContent.textOnPage33,
-        ),
+        expect(
+          page.locator(
+            'ccd-field-write[field_id="otherDetailsOfAdjournment"] label > span',
+          ),
+        ).toHaveText(editSummaryHearingOutcomeContent.textOnPage34),
       ]);
     }
 
