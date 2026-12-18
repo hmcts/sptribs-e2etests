@@ -79,7 +79,7 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
       await Promise.all([
         expect(
           page.locator(
-            "#adjournmentReasons > fieldset > legend > label > span",
+            "#adjournmentReasons > fieldset > legend",
           ),
         ).toHaveText(createSummaryHearingOutcomeContent.textOnPage6),
         ...Array.from({ length: 26 }, (_, index) => {
@@ -95,7 +95,7 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
         }),
         expect(
           page.locator(
-            "#caseEditForm > div > ccd-field-write > div > ccd-write-text-area-field > div > label > span",
+            'ccd-field-write[field_id="otherDetailsOfAdjournment"] label > span',
           ),
         ).toHaveText(createSummaryHearingOutcomeContent.textOnPage34),
       ]);
