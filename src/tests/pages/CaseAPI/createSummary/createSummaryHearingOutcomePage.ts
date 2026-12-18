@@ -79,7 +79,7 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
           page.locator(
             "#adjournmentReasons > fieldset > legend",
           ),
-        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage6),
+        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage5),
         ...Array.from({ length: 26 }, (_, index) => {
           const textOnPage = (createSummaryHearingOutcomeContent as any)[
             `textOnPage${index + 6}`
@@ -93,9 +93,9 @@ const createSummaryHearingOutcomePage: CreateSummaryHearingOutcomePage = {
         }),
         expect(
           page.locator(
-            'ccd-field-write[field_id="otherDetailsOfAdjournment"] label > span',
+            'label[for="otherDetailsOfAdjournment"]',
           ),
-        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage34),
+        ).toHaveText(createSummaryHearingOutcomeContent.textOnPage33),
       ]);
     }
 
