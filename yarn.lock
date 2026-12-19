@@ -805,10 +805,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"argparse@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "argparse@npm:2.0.1"
-  checksum: 10/18640244e641a417ec75a9bd38b0b2b6b95af5199aa241b131d4b2fb206f334d7ecc600bd194861610a5579084978bfcbb02baa399dbe442d56d0ae5e60dbaef
+"argparse@npm:^3.0.3":
+  version: 3.0.5
+  resolution: "argparse@npm:3.0.5"
+  checksum: 10/64cc5fb43090916afa376f53edda1895fca5d5d3011602399796abb5d4a9903823c94d55d8c78972142a99ee1e6f104071cd6a56ed245ea0af8f53c600b55df3
   languageName: node
   linkType: hard
 
@@ -1908,12 +1908,12 @@ __metadata:
   linkType: hard
 
 "intl-messageformat@npm:^12.1.5":
-  version: 12.2.1
-  resolution: "intl-messageformat@npm:12.2.1"
+  version: 12.2.2
+  resolution: "intl-messageformat@npm:12.2.2"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-  checksum: 10/81fd33f64a8d71075cd6039833318cf2b78ccf8eddb0bd03fafb4a6face98bfb0b3a5faaae9f466511de08582d72ff973490da7ba199dc0c9f638f77b8cfa29b
+  checksum: 10/0652217f8fe19b5901862e052910914209466c2ca2cb5b006eeeb949a89308303ac120062736d18c5c7f4d5393086bda08803f24516443eafc42231304182691
   languageName: node
   linkType: hard
 
@@ -2034,14 +2034,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:^4.2.0":
-  version: 4.3.3
-  resolution: "js-yaml@npm:4.3.3"
+"js-yaml@npm:^5.0.0":
+  version: 5.6.1
+  resolution: "js-yaml@npm:5.6.1"
   dependencies:
-    argparse: "npm:^2.0.1"
+    argparse: "npm:^3.0.3"
   bin:
-    js-yaml: bin/js-yaml.js
-  checksum: 10/9ca248ec6f9ca5045a0bf5700945c317cc51c29d0a50fafa87ea2090603ca7203c08a7dfa625d78253d84aec3b5b6702ad1d3eea80a2442a75826c8405f2d150
+    js-yaml: bin/js-yaml.mjs
+  checksum: 10/a2d9d8fb61c9d169b998631db10437a71c8825b9ab769ce445b5edb5733223258992e332de2291d35f2d7b59b543a548ebce4e62942ca3c6057d1ca55b41d36f
   languageName: node
   linkType: hard
 
@@ -2117,8 +2117,8 @@ __metadata:
   linkType: hard
 
 "lighthouse@npm:^13.3.0":
-  version: 13.9.0
-  resolution: "lighthouse@npm:13.9.0"
+  version: 13.9.1
+  resolution: "lighthouse@npm:13.9.1"
   dependencies:
     "@paulirish/trace_engine": "npm:0.0.72"
     axe-core: "npm:4.14.1"
@@ -2143,7 +2143,7 @@ __metadata:
     chrome-debug: core/scripts/manual-chrome-launcher.js
     lighthouse: cli/index.js
     smokehouse: cli/test/smokehouse/frontends/smokehouse-bin.js
-  checksum: 10/4bf5dd528dae9be77dc96bf388b33d6b184457423292f88caddde051099b58598fbee40062a138f3faccc28b6ed83511439be119aa2ce99b74ab4c3d24d25780
+  checksum: 10/9f826be45cb7289dfb01285fc6ecfd6745eeb9523120749271459e8c2f95d06cc6a6ffe6bbca7362f7428a9717a692f441d8167b7a36808f01ef265045c62942
   languageName: node
   linkType: hard
 
@@ -2188,9 +2188,9 @@ __metadata:
   linkType: hard
 
 "lru-cache@npm:^11.0.0":
-  version: 11.6.0
-  resolution: "lru-cache@npm:11.6.0"
-  checksum: 10/83755dc4cd3b983833decbc117b5e060cb29dd0c5aaeebdee8087b57bb82e5ec39decffa48d611467ee4f2763b4267e222ac53e752a9b20262958294af4c90be
+  version: 11.6.3
+  resolution: "lru-cache@npm:11.6.3"
+  checksum: 10/bf5cc45c402c0fbe1e76716f4879379339c73a697ec0b2bac0b7ba78ff12a1399c8cd95f6f6396e1ebe6a417a301b61e03e4520a47f6ce2cd1cdb2a4bfe245e8
   languageName: node
   linkType: hard
 
@@ -2242,12 +2242,12 @@ __metadata:
   linkType: hard
 
 "minimatch@npm:^11.0.0":
-  version: 11.0.18
-  resolution: "minimatch@npm:11.0.18"
+  version: 11.0.19
+  resolution: "minimatch@npm:11.0.19"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10/230ca88c97ea80d26d3f5567211664a327309ad898dfd7f1cf7268fbdd292ebd2c14e0373c78766fafcea2b1e1ddce9ec685c8d25a5204a383a0356183373044
+  checksum: 10/a8f03606bcc0d9e82edad9e09b615ce56552030865b82ec97fb7932728a95a540e429ddad3f60220100a26d38efbbb46b38194ceac0f3406fbf704a8f6566188
   languageName: node
   linkType: hard
 
@@ -2798,7 +2798,6 @@ __metadata:
     "@playwright/test": "npm:^1.46.1"
     "@types/node": "npm:^22.0.0"
     axios: "npm:1.22.0"
-    brace-expansion: "npm:^5.1.6"
     dependency-check: "npm:^4.1.0"
     dotenv: "npm:^16.4.7"
     playwright-core: "npm:^1.46.1"
@@ -3225,8 +3224,8 @@ __metadata:
   linkType: hard
 
 "ws@npm:^7.5.11":
-  version: 7.5.15
-  resolution: "ws@npm:7.5.15"
+  version: 7.5.16
+  resolution: "ws@npm:7.5.16"
   peerDependencies:
     bufferutil: ^4.0.1
     utf-8-validate: ^5.0.2
@@ -3235,7 +3234,7 @@ __metadata:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10/9d086e7016875b7b5c7d325f04b1c3e32cb9ea189210f0ddcb0b2a1547eefc6076a17f7bc843fb194b2c8ea224f9eddeb913acf95fe04f6f526d22177de70521
+  checksum: 10/28df68f027d1032f54d28bea08068168f6df41afd2436df9c75913937f1f6ef7105753395d052501f54ece9f2edef283c04a35669c5b1441dcb260bb063545d0
   languageName: node
   linkType: hard
 
